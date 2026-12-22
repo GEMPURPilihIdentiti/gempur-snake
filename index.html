@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070d18;
-      --panel: rgba(12, 22, 38, 0.86);
+      --bg: #050a14;
+      --panel: rgba(10, 19, 34, 0.84);
       --line: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -33,7 +33,7 @@
       position: relative;
       z-index: 1;
       height: 100%;
-      max-width: 1060px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -51,25 +51,25 @@
     .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      background: var(--accent);
-      color: #05130b;
-      padding: 0.34rem 0.85rem;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--accent), #22d3ee);
+      color: #041317;
+      padding: 0.34rem 0.9rem;
       border-radius: 999px;
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       font-size: 0.82rem;
       letter-spacing: 0.08em;
-      box-shadow: 0 6px 20px rgba(74, 222, 128, 0.32);
+      box-shadow: 0 8px 24px rgba(74, 222, 128, 0.28);
     }
     .top-actions { display: flex; gap: 0.45rem; }
     .ghost-btn {
       background: var(--panel);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border: 1.5px solid var(--line);
       color: var(--text);
       border-radius: 10px;
-      padding: 0.42rem 0.8rem;
+      padding: 0.42rem 0.82rem;
       font-family: 'Chakra Petch', sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
@@ -81,42 +81,82 @@
     .menu-screen {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
+      grid-template-columns: 1.02fr 1fr;
       gap: 1rem;
       align-items: center;
       min-height: 0;
       overflow-y: auto;
       padding: 0.25rem 0;
     }
+    .menu-left {
+      background: linear-gradient(160deg, rgba(12, 24, 44, 0.76), rgba(7, 13, 25, 0.88));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 1.2rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .menu-kicker {
+      display: inline-block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
     .menu-left h1 {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: clamp(2.15rem, 4.8vw, 3.45rem);
-      line-height: 1.02;
+      font-size: clamp(2.2rem, 4.7vw, 3.4rem);
+      line-height: 1.0;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      text-shadow: 0 6px 24px rgba(0,0,0,0.7);
     }
-    .menu-left h1 span { color: var(--accent); display: block; }
-    .menu-left p { color: #cbd5e1; font-size: 0.92rem; margin: 0.55rem 0 0.85rem; line-height: 1.45; }
+    .menu-left h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .menu-left p { color: #cbd5e1; font-size: 0.92rem; margin: 0.6rem 0 0.9rem; line-height: 1.48; }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 0.5rem 0.65rem;
+    }
+    .stat-box span { display: block; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-box strong { font-family: 'Chakra Petch', sans-serif; font-size: 1rem; color: var(--text); }
 
     .preview-box {
       position: relative;
-      height: 235px;
-      border-radius: 20px;
+      height: 205px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 2px solid rgba(74, 222, 128, 0.42);
-      background: rgba(8, 17, 30, 0.88);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      background: #071222;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
     }
     #previewCanvas { width: 100%; height: 100%; display: block; }
     .preview-badge {
       position: absolute;
       bottom: 10px;
       left: 12px;
-      background: rgba(7, 13, 24, 0.85);
+      background: rgba(5, 10, 20, 0.86);
       border: 1px solid var(--accent);
       color: var(--accent);
-      padding: 0.22rem 0.7rem;
+      padding: 0.22rem 0.72rem;
       border-radius: 999px;
       font-family: 'Chakra Petch', sans-serif;
       font-size: 0.72rem;
@@ -128,12 +168,12 @@
       background: var(--panel);
       backdrop-filter: blur(14px);
       border: 1.5px solid var(--line);
-      border-radius: 22px;
-      padding: 1.1rem;
+      border-radius: 24px;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+      gap: 0.82rem;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.48);
     }
     .field label {
       display: block;
@@ -146,18 +186,18 @@
     }
     .text-in {
       width: 100%;
-      padding: 0.68rem 0.88rem;
+      padding: 0.7rem 0.9rem;
       border-radius: 12px;
       border: 1.5px solid var(--line);
       background: rgba(255,255,255,0.07);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 700;
     }
     .skin-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 0.45rem;
     }
     .skin-btn {
@@ -181,7 +221,7 @@
     .bg-btn {
       flex: 1;
       min-width: 95px;
-      padding: 0.5rem 0.65rem;
+      padding: 0.52rem 0.65rem;
       border-radius: 10px;
       border: 1.5px solid var(--line);
       background: rgba(255,255,255,0.05);
@@ -195,7 +235,7 @@
 
     .play-btn {
       width: 100%;
-      padding: 0.9rem 1.2rem;
+      padding: 0.92rem 1.2rem;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, #4ade80, #facc15);
@@ -206,9 +246,10 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(74, 222, 128, 0.28);
+      box-shadow: 0 14px 30px rgba(74, 222, 128, 0.3);
     }
-    .hint { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+    .play-btn:hover { transform: translateY(-1px); }
+    .hint { font-size: 0.77rem; color: var(--muted); line-height: 1.42; }
 
     /* GAME SCREEN */
     .game-screen {
@@ -224,9 +265,10 @@
       gap: 0.5rem;
       align-items: center;
       background: var(--panel);
+      backdrop-filter: blur(12px);
       border: 1.5px solid var(--line);
       border-radius: 14px;
-      padding: 0.45rem 0.8rem;
+      padding: 0.46rem 0.85rem;
     }
     .hearts { font-size: 1.22rem; letter-spacing: 3px; color: #fb7185; font-family: 'Chakra Petch', sans-serif; }
     .mid-hud { text-align: center; font-family: 'Chakra Petch', sans-serif; font-size: 0.86rem; color: var(--yellow); }
@@ -236,14 +278,11 @@
       position: relative;
       flex: 1;
       min-height: 0;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 2px solid rgba(74, 222, 128, 0.35);
-      background: #08121f;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 2px solid rgba(74, 222, 128, 0.38);
+      background: #050a14;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.55);
       touch-action: none;
     }
     #gameCanvas { width: 100%; height: 100%; display: block; }
@@ -252,7 +291,7 @@
     .q-modal {
       position: absolute;
       inset: 0;
-      background: rgba(6, 12, 24, 0.88);
+      background: rgba(5, 10, 20, 0.9);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -263,12 +302,12 @@
     .q-modal.show { display: flex; }
     .q-card {
       width: 100%;
-      max-width: 560px;
-      background: #0f1c30;
+      max-width: 570px;
+      background: #0d1a2e;
       border: 2px solid var(--yellow);
       border-radius: 18px;
       padding: 1.25rem;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
     }
     .q-tag {
       display: inline-block;
@@ -279,16 +318,16 @@
       letter-spacing: 0.08em;
       background: var(--yellow);
       color: #0b0b0d;
-      padding: 0.2rem 0.65rem;
+      padding: 0.22rem 0.68rem;
       border-radius: 999px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
-    .q-card h3 { font-size: 1.02rem; line-height: 1.4; margin-bottom: 0.85rem; }
+    .q-card h3 { font-size: 1.03rem; line-height: 1.42; margin-bottom: 0.85rem; }
     .q-opts { display: grid; gap: 0.5rem; }
     .q-btn {
       width: 100%;
       text-align: left;
-      padding: 0.75rem 0.9rem;
+      padding: 0.75rem 0.92rem;
       border-radius: 12px;
       border: 1.5px solid var(--line);
       background: rgba(255,255,255,0.06);
@@ -299,15 +338,15 @@
       cursor: pointer;
     }
     .q-btn:hover { border-color: var(--yellow); }
-    .q-btn.ok { background: rgba(34,197,94,0.24); border-color: var(--ok); }
-    .q-btn.bad { background: rgba(239,68,68,0.24); border-color: var(--bad); }
+    .q-btn.ok { background: rgba(34,197,94,0.25); border-color: var(--ok); }
+    .q-btn.bad { background: rgba(239,68,68,0.25); border-color: var(--bad); }
     .q-feedback {
       margin-top: 0.75rem;
       font-size: 0.85rem;
       color: #e2e8f0;
       background: rgba(255,255,255,0.06);
       border-left: 4px solid var(--yellow);
-      padding: 0.6rem 0.8rem;
+      padding: 0.62rem 0.82rem;
       border-radius: 8px;
       display: none;
     }
@@ -316,20 +355,20 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 13, 24, 0.88);
+      background: rgba(5, 10, 20, 0.9);
       backdrop-filter: blur(8px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 0.7rem;
+      gap: 0.75rem;
       padding: 1rem;
       z-index: 20;
     }
     .overlay.show { display: flex; }
-    .overlay h2 { font-family: 'Chakra Petch', sans-serif; font-size: 2.2rem; color: var(--accent); }
-    .overlay p { color: #e2e8f0; max-width: 440px; font-size: 0.96rem; }
+    .overlay h2 { font-family: 'Chakra Petch', sans-serif; font-size: 2.25rem; color: var(--accent); }
+    .overlay p { color: #e2e8f0; max-width: 460px; font-size: 0.96rem; line-height: 1.45; }
     .ov-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
 
     /* TOUCH D-PAD */
@@ -343,7 +382,7 @@
     }
     .dpad {
       display: grid;
-      grid-template-columns: repeat(3, 56px);
+      grid-template-columns: repeat(3, 58px);
       grid-template-rows: repeat(2, 52px);
       gap: 0.4rem;
     }
@@ -358,6 +397,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: none;
     }
     .tbtn:active { background: rgba(74, 222, 128, 0.25); border-color: var(--accent); }
     .tbtn.up { grid-column: 2; grid-row: 1; }
@@ -367,7 +407,7 @@
 
     @media (max-width: 900px) {
       .menu-screen { grid-template-columns: 1fr; align-items: start; }
-      .preview-box { height: 185px; }
+      .preview-box { height: 170px; }
       .controls { display: flex; }
     }
     @media (hover: none) and (pointer: coarse) {
@@ -380,7 +420,7 @@
 
   <div class="app">
     <div class="topbar">
-      <div class="brand-pill">GEMPUR SNAKE · RETRO 3310</div>
+      <div class="brand-pill">GEMPUR SNAKE · UNLIMITED</div>
       <div class="top-actions">
         <button class="ghost-btn" id="soundBtn" type="button">SFX: ON</button>
         <button class="ghost-btn" id="backTopBtn" type="button" style="display:none;">← Backpage</button>
@@ -390,11 +430,19 @@
     <!-- MAIN PAGE -->
     <section class="menu-screen" id="menuScreen">
       <div class="menu-left">
+        <div class="menu-kicker">Nokia Retro · Integriti Tanpa Had</div>
         <h1>Gempur <span>Snake</span></h1>
-        <p>Gaya klasik <strong>Nokia</strong> yang diberi nafas moden! Makan <strong>makanan kecil</strong> untuk membesar &amp; kumpul skor. Apabila makan <strong>Makanan Besar (⭐)</strong>, jawab soalan integriti untuk bonus besar!</p>
+        <p>Main <strong>sampai mati</strong> (langgar dinding atau badan sendiri). Makan <strong>orb kecil</strong> untuk membesar, dan tangkap <strong>Bintang Besar (★)</strong> sekali-sekala untuk kuiz integriti tanpa ulang cepat.</p>
+
+        <div class="stats-strip">
+          <div class="stat-box"><span>Rekod Terbaik</span><strong id="bestScoreTxt">0</strong></div>
+          <div class="stat-box"><span>Nyawa Mula</span><strong>3 ♥</strong></div>
+          <div class="stat-box"><span>Mod Kuiz</span><strong>Unlimited</strong></div>
+        </div>
+
         <div class="preview-box">
           <canvas id="previewCanvas"></canvas>
-          <div class="preview-badge" id="previewBadge">SKIN: NOKIA KLASIK</div>
+          <div class="preview-badge" id="previewBadge">SKIN: SIBER NEON</div>
         </div>
       </div>
 
@@ -412,16 +460,16 @@
         <div class="field">
           <label>Latar Belakang Arena</label>
           <div class="bg-row" id="bgRow">
-            <button type="button" class="bg-btn active" data-bg="cyber">Grid Siber</button>
+            <button type="button" class="bg-btn active" data-bg="stars">Malam Bintang</button>
+            <button type="button" class="bg-btn" data-bg="cyber">Grid Siber</button>
             <button type="button" class="bg-btn" data-bg="nokia">Nokia LCD</button>
-            <button type="button" class="bg-btn" data-bg="stars">Malam Bintang</button>
           </div>
         </div>
 
         <button class="play-btn" id="startBtn" type="button">Mula Permainan (3 ♥)</button>
         <div class="hint">
           Laptop: <strong>WASD / Arrow Keys</strong> · Phone/iPad/Tablet: <strong>Swipe</strong> atau D-pad bawah<br>
-          Makanan kecil: +10 skor &amp; membesar · <strong>Makanan Besar (⭐): Kuiz Integriti (+50 skor)</strong>
+          Orb kecil: <strong>+10</strong> · Bintang Besar (★): <strong>Kuiz (+60)</strong> · Muncul setiap 6 orb kecil
         </div>
       </div>
     </section>
@@ -430,29 +478,29 @@
     <section class="game-screen" id="gameScreen">
       <div class="hud">
         <div class="hearts" id="heartsTxt">♥♥♥</div>
-        <div class="mid-hud" id="quizHud">Kuiz: 0/5</div>
+        <div class="mid-hud" id="quizHud">Kuiz Dijawab: 0</div>
         <div class="right-hud" id="scoreHud">Skor: 0</div>
       </div>
 
       <div class="stage-wrap" id="stageWrap">
         <canvas id="gameCanvas"></canvas>
 
-        <!-- QUIZ MODAL (MAKANAN BESAR) -->
+        <!-- QUIZ MODAL -->
         <div class="q-modal" id="qModal">
           <div class="q-card">
-            <span class="q-tag" id="qTag">MAKANAN BESAR · KUIZ 1/5</span>
+            <span class="q-tag" id="qTag">BINTANG BESAR · KUIZ INTEGRITI</span>
             <h3 id="qText"></h3>
             <div class="q-opts" id="qOpts"></div>
             <div class="q-feedback" id="qFeedback"></div>
           </div>
         </div>
 
-        <!-- GAME OVER / WIN OVERLAY -->
+        <!-- GAME OVER OVERLAY -->
         <div class="overlay" id="overlay">
-          <h2 id="ovTitle">Tamat</h2>
+          <h2 id="ovTitle">GAME OVER</h2>
           <p id="ovSub"></p>
           <div class="ov-actions">
-            <button class="play-btn" style="width:auto;padding:0.72rem 1.4rem;" id="retryBtn" type="button">Main Semula</button>
+            <button class="play-btn" style="width:auto;padding:0.74rem 1.45rem;" id="retryBtn" type="button">Main Semula</button>
             <button class="ghost-btn" id="ovMenuBtn" type="button">Kembali ke Main Page</button>
           </div>
         </div>
@@ -471,69 +519,91 @@
 
   <script>
     const SKINS = [
-      { id: 'nokia',  name: 'Nokia Klasik', head: '#1a2e05', body: '#365314', eye: '#ecfccb' },
       { id: 'cyber',  name: 'Siber Neon',   head: '#4ade80', body: '#22d3ee', eye: '#05130b' },
+      { id: 'nokia',  name: 'Nokia Klasik', head: '#1a2e05', body: '#365314', eye: '#ecfccb' },
       { id: 'gold',   name: 'Emas',         head: '#fde047', body: '#f59e0b', eye: '#0b0b0d' },
       { id: 'dragon', name: 'Naga Merah',   head: '#fb7185', body: '#dc2626', eye: '#fef08a' },
       { id: 'ocean',  name: 'Lautan Biru',  head: '#38bdf8', body: '#2563eb', eye: '#f8fafc' }
     ];
 
-    const QUESTIONS = [
+    const QUESTION_BANK = [
       {
-        q: '1. Murid boleh memasuki bilik stor sekolah tanpa kebenaran sekiranya pintunya tidak berkunci.',
+        q: 'Murid boleh memasuki bilik stor sekolah tanpa kebenaran sekiranya pintunya tidak berkunci.',
         opts: ['A. Betul.', 'B. Salah.'],
         ans: 1,
-        why: 'Pintu yang tidak berkunci tidak bermaksud kawasan tersebut dibuka kepada semua murid. Kebenaran tetap diperlukan.'
+        why: 'Pintu tidak berkunci tidak memberi kebenaran masuk; izin pihak sekolah tetap diperlukan.'
       },
       {
-        q: '2. Mengapakah murid tidak digalakkan menyebarkan gambar individu yang disyaki melakukan salah laku?',
-        opts: [
-          'A. Supaya kejadian tidak diketahui guru.',
-          'B. Untuk mengelakkan maklumat tidak sahih dan fitnah.',
-          'C. Supaya murid tidak perlu membuat laporan.',
-          'D. Untuk melindungi barang yang hilang.'
-        ],
+        q: 'Mengapakah murid tidak digalakkan menyebarkan gambar individu yang disyaki melakukan salah laku?',
+        opts: ['A. Supaya guru tidak tahu.', 'B. Mengelakkan maklumat tidak sahih dan fitnah.', 'C. Supaya tidak perlu melapor.', 'D. Melindungi barang hilang.'],
         ans: 1,
-        why: 'Penyebaran gambar tanpa pengesahan boleh menjejaskan privasi individu dan menyebabkan tuduhan yang tidak berasas.'
+        why: 'Penyebaran gambar tanpa pengesahan menjejaskan privasi dan mencetuskan fitnah.'
       },
       {
-        q: '3. Jika kamu berada berhampiran kejadian yang mengancam keselamatan, apakah keutamaan kamu?',
-        opts: [
-          'A. Mendekati kejadian untuk merakam video.',
-          'B. Cuba menangkap individu terlibat.',
-          'C. Bergerak ke tempat selamat dan memaklumkan guru.',
-          'D. Mengajak rakan melihat kejadian.'
-        ],
+        q: 'Jika kamu berada berhampiran kejadian yang mengancam keselamatan, apakah keutamaan kamu?',
+        opts: ['A. Mendekati untuk merakam video.', 'B. Cuba menangkap individu.', 'C. Bergerak ke tempat selamat dan memaklumkan guru.', 'D. Mengajak rakan melihat.'],
         ans: 2,
-        why: 'Keselamatan diri perlu diutamakan. Murid perlu menjauhkan diri daripada bahaya dan mendapatkan bantuan pihak bertanggungjawab.'
+        why: 'Keselamatan diri diutamakan sebelum mendapatkan bantuan pihak berwajib.'
       },
       {
-        q: '4. Rakan kamu mengajak kamu mengambil barang milik murid lain tanpa kebenaran. Apakah tindakan yang menunjukkan integriti?',
-        opts: [
-          'A. Menolak ajakan tersebut.',
-          'B. Mengikut ajakan kerana takut.',
-          'C. Membantu menyembunyikan barang.',
-          'D. Mendiamkan diri dan membiarkan kejadian.'
-        ],
+        q: 'Rakan kamu mengajak kamu mengambil barang milik murid lain tanpa kebenaran. Tindakan berintegriti ialah:',
+        opts: ['A. Menolak ajakan tersebut.', 'B. Mengikut kerana takut.', 'C. Membantu menyembunyikan.', 'D. Mendiamkan diri.'],
         ans: 0,
-        why: 'Menolak ajakan melakukan salah laku menunjukkan kejujuran dan keberanian mempertahankan perkara yang betul.'
+        why: 'Menolak ajakan mencuri menunjukkan integriti dan keberanian mempertahankan perkara betul.'
       },
       {
-        q: '5. Apakah maksud menceroboh kawasan larangan?',
-        opts: [
-          'A. Memasuki kawasan yang dibenarkan.',
-          'B. Memasuki kawasan tanpa kebenaran.',
-          'C. Menghadiri aktiviti sekolah.',
-          'D. Menggunakan kemudahan awam sekolah.'
-        ],
+        q: 'Apakah maksud menceroboh kawasan larangan?',
+        opts: ['A. Memasuki kawasan dibenarkan.', 'B. Memasuki kawasan tanpa kebenaran.', 'C. Menghadiri aktiviti sekolah.', 'D. Guna kemudahan awam.'],
         ans: 1,
-        why: 'Menceroboh berlaku apabila seseorang memasuki kawasan yang dilarang atau tidak dibenarkan tanpa mendapat kebenaran.'
+        why: 'Menceroboh ialah memasuki kawasan terlarang tanpa izin.'
+      },
+      {
+        q: 'Kamu menjumpai telefon bimbit di kantin sekolah. Apakah langkah paling wajar?',
+        opts: ['A. Menyimpannya di rumah.', 'B. Menyerahkan kepada guru/pejabat.', 'C. Memeriksa mesej pemilik.', 'D. Membiarkannya di meja.'],
+        ans: 1,
+        why: 'Menyerahkan barang jumpaan kepada pihak sekolah memudahkan pemulangan kepada pemilik.'
+      },
+      {
+        q: 'Rakan meminta kamu menipu kehadiran dalam buku rekod kelas. Sikap amanah ialah:',
+        opts: ['A. Menulis nama rakan.', 'B. Menolak dan menerangkan aturan.', 'C. Meminta bayaran.', 'D. Mengubah tarikh.'],
+        ans: 1,
+        why: 'Kejujuran dalam rekod rasmi menjaga kepercayaan warga sekolah.'
+      },
+      {
+        q: 'Kunci pendua makmal tertinggal di pintu yang terbuka. Apa tindakan terbaik?',
+        opts: ['A. Mengambil kunci untuk simpanan peribadi.', 'B. Melaporkan segera kepada guru/ketua makmal.', 'C. Mengajak rakan masuk.', 'D. Mengabaikannya.'],
+        ans: 1,
+        why: 'Laporan segera mengelakkan akses tidak sah dan kerosakan peralatan.'
+      },
+      {
+        q: 'Benar atau salah: Mengambil pemadam rakan di atas meja tanpa izin tetap dikira mencuri.',
+        opts: ['A. Betul.', 'B. Salah.'],
+        ans: 0,
+        why: 'Walaupun kecil, mengambil barang orang lain tanpa izin tetap salah laku.'
+      },
+      {
+        q: 'Apakah maklumat paling penting dalam laporan kejadian mencurigakan?',
+        opts: ['A. Pendapat peribadi.', 'B. Kejadian, lokasi dan masa.', 'C. Khabar angin rakan.', 'D. Andaian niat.'],
+        ans: 1,
+        why: 'Fakta yang tepat membantu tindakan susulan berjalan lancar.'
+      },
+      {
+        q: 'Kamu ternampak kesan umpil pada pagar belakang sekolah. Apa patut dibuat?',
+        opts: ['A. Memanjat masuk untuk menyiasat.', 'B. Menjauhkan diri dan maklumkan pengawal/guru.', 'C. Merakam siaran langsung.', 'D. Membiarkan sahaja.'],
+        ans: 1,
+        why: 'Keselamatan diri dan pelaporan rasmi adalah keutamaan.'
+      },
+      {
+        q: 'Mengapa peraturan kawasan larangan perlu dipatuhi di sekolah?',
+        opts: ['A. Menyusahkan murid.', 'B. Melindungi keselamatan dan peralatan.', 'C. Mengurangkan aktiviti.', 'D. Menambah kerja guru.'],
+        ans: 1,
+        why: 'Kawasan larangan melindungi murid daripada bahaya dan menjaga aset sekolah.'
       }
     ];
 
-    const STORE_KEY = 'gempur_snake_v1';
+    const STORE_KEY = 'gempur_snake_v2';
     const profile = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
-      name: 'Pemain', skin: 'cyber', bg: 'cyber'
+      name: 'Pemain', skin: 'cyber', bg: 'stars', best: 0
     };
 
     const $ = id => document.getElementById(id);
@@ -544,7 +614,7 @@
     const gCanvas = $('gameCanvas'), ctx = gCanvas.getContext('2d');
 
     let soundOn = true, audioCtx = null;
-    function beep(freq, dur, type = 'square', vol = 0.05) {
+    function beep(freq, dur, type = 'square', vol = 0.045) {
       if (!soundOn) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -564,6 +634,7 @@
     function saveProfile() {
       localStorage.setItem(STORE_KEY, JSON.stringify(profile));
       $('previewBadge').textContent = `SKIN: ${getSkin().name.toUpperCase()}`;
+      $('bestScoreTxt').textContent = String(profile.best || 0);
     }
 
     $('playerName').value = profile.name;
@@ -598,38 +669,43 @@
     });
     saveProfile();
 
-    // Animated Menu Background & Snake Preview
+    // Stars for background
+    const stars = Array.from({ length: 70 }, (_, i) => ({
+      x: (i * 173) % 1920,
+      y: (i * 97) % 1080,
+      r: 0.9 + (i % 3) * 0.7,
+      tw: i * 0.7
+    }));
+
     let menuT = 0;
     function drawMenu() {
       menuT += 0.025;
       bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight;
       const w = bgCanvas.width, h = bgCanvas.height;
 
-      const grad = bgCtx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#071220'); grad.addColorStop(1, '#0d2638');
+      const grad = bgCtx.createRadialGradient(w * 0.5, h * 0.35, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+      grad.addColorStop(0, '#102847'); grad.addColorStop(1, '#050a14');
       bgCtx.fillStyle = grad; bgCtx.fillRect(0, 0, w, h);
 
-      bgCtx.strokeStyle = 'rgba(74, 222, 128, 0.08)';
-      bgCtx.lineWidth = 1;
-      const step = 42, off = (menuT * 12) % step;
-      for (let x = -step; x < w + step; x += step) {
-        bgCtx.beginPath(); bgCtx.moveTo(x + off, 0); bgCtx.lineTo(x + off, h); bgCtx.stroke();
-      }
-      for (let y = -step; y < h + step; y += step) {
-        bgCtx.beginPath(); bgCtx.moveTo(0, y + off); bgCtx.lineTo(w, y + off); bgCtx.stroke();
-      }
+      stars.forEach(st => {
+        const sx = st.x % w, sy = st.y % h;
+        bgCtx.globalAlpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(menuT * 2 + st.tw));
+        bgCtx.fillStyle = '#e2e8f0';
+        bgCtx.beginPath(); bgCtx.arc(sx, sy, st.r, 0, Math.PI * 2); bgCtx.fill();
+      });
+      bgCtx.globalAlpha = 1;
 
       if (menuScreen.style.display !== 'none') {
         const r = pvCanvas.parentElement.getBoundingClientRect();
         pvCanvas.width = Math.max(200, r.width); pvCanvas.height = Math.max(140, r.height);
         const pw = pvCanvas.width, ph = pvCanvas.height;
-        pvCtx.fillStyle = profile.bg === 'nokia' ? '#9bbc0f' : '#091424';
+        pvCtx.fillStyle = profile.bg === 'nokia' ? '#9bbc0f' : '#071426';
         pvCtx.fillRect(0, 0, pw, ph);
 
         const s = getSkin();
         for (let i = 7; i >= 0; i--) {
-          const sx = pw * 0.5 + Math.cos(menuT * 1.8 - i * 0.45) * (pw * 0.28);
-          const sy = ph * 0.48 + Math.sin(menuT * 2.6 - i * 0.45) * (ph * 0.22);
+          const sx = pw * 0.5 + Math.cos(menuT * 1.7 - i * 0.42) * (pw * 0.28);
+          const sy = ph * 0.5 + Math.sin(menuT * 2.3 - i * 0.42) * (ph * 0.22);
           pvCtx.fillStyle = i === 0 ? s.head : s.body;
           pvCtx.beginPath();
           pvCtx.roundRect(sx - 12, sy - 12, 24, 24, 6);
@@ -646,37 +722,56 @@
     requestAnimationFrame(drawMenu);
 
     // Game State
-    const COLS = 20, ROWS = 16;
-    let snake = [], dir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 };
-    let smallFood = null, bigFood = null, smallEaten = 0;
-    let lives = 3, score = 0, qDone = 0;
+    const COLS = 22, ROWS = 16;
+    let snake = [], currentDir = { x: 1, y: 0 }, dirQueue = [];
+    let smallFood = null, bigFood = null, bigFoodLife = 0, smallEaten = 0;
+    let lives = 3, score = 0, qDone = 0, qDeck = [];
     let running = false, paused = false, lastStep = 0, raf = null;
 
+    function shuffleQuestions() {
+      qDeck = QUESTION_BANK.map((_, i) => i);
+      for (let i = qDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [qDeck[i], qDeck[j]] = [qDeck[j], qDeck[i]];
+      }
+    }
+
+    function nextQuestion() {
+      if (qDeck.length === 0) shuffleQuestions();
+      return QUESTION_BANK[qDeck.pop()];
+    }
+
     function randomEmptyCell() {
-      let c;
+      let c, guard = 0;
       do {
         c = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) };
+        guard++;
       } while (
-        snake.some(s => s.x === c.x && s.y === c.y) ||
-        (smallFood && smallFood.x === c.x && smallFood.y === c.y) ||
-        (bigFood && bigFood.x === c.x && bigFood.y === c.y)
+        guard < 500 && (
+          snake.some(s => s.x === c.x && s.y === c.y) ||
+          (smallFood && smallFood.x === c.x && smallFood.y === c.y) ||
+          (bigFood && bigFood.x === c.x && bigFood.y === c.y)
+        )
       );
       return c;
     }
 
     function resetSnake() {
-      snake = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }];
-      dir = { x: 1, y: 0 }; nextDir = { x: 1, y: 0 };
+      const midY = Math.floor(ROWS / 2);
+      snake = [{ x: 6, y: midY }, { x: 5, y: midY }, { x: 4, y: midY }];
+      currentDir = { x: 1, y: 0 };
+      dirQueue = [];
     }
 
     function updateHud() {
       $('heartsTxt').textContent = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
-      $('quizHud').textContent = `Kuiz: ${qDone}/5`;
+      $('quizHud').textContent = `Kuiz Dijawab: ${qDone}`;
       $('scoreHud').textContent = `Skor: ${score}`;
     }
 
     function startGame() {
       saveProfile();
+      shuffleQuestions();
       menuScreen.style.display = 'none';
       gameScreen.style.display = 'flex';
       backTopBtn.style.display = 'inline-block';
@@ -686,7 +781,7 @@
       lives = 3; score = 0; qDone = 0; smallEaten = 0;
       resetSnake();
       smallFood = randomEmptyCell();
-      bigFood = null;
+      bigFood = null; bigFoodLife = 0;
       updateHud();
 
       running = true; paused = false;
@@ -701,19 +796,22 @@
       gameScreen.style.display = 'none';
       menuScreen.style.display = 'grid';
       backTopBtn.style.display = 'none';
+      saveProfile();
     }
 
-    function endGame(win, msg) {
+    function endGame(reason) {
       running = false; paused = false;
-      $('ovTitle').textContent = win ? 'TAHNIAH! TAMAT' : 'GAME OVER';
-      $('ovSub').textContent = msg;
+      if (score > (profile.best || 0)) profile.best = score;
+      saveProfile();
+      $('ovTitle').textContent = 'GAME OVER';
+      $('ovSub').textContent = `${reason} Skor akhir ${profile.name}: ${score} · Kuiz dijawab: ${qDone} · Rekod: ${profile.best}.`;
       overlay.classList.add('show');
     }
 
     function openBigFoodQuiz() {
       paused = true;
-      const item = QUESTIONS[qDone % QUESTIONS.length];
-      $('qTag').textContent = `MAKANAN BESAR · KUIZ ${qDone + 1}/5`;
+      const item = nextQuestion();
+      $('qTag').textContent = `BINTANG BESAR · KUIZ #${qDone + 1}`;
       $('qText').textContent = item.q;
       const box = $('qOpts'); box.innerHTML = '';
       const fb = $('qFeedback'); fb.classList.remove('show'); fb.textContent = '';
@@ -725,61 +823,71 @@
           box.querySelectorAll('button').forEach(x => { x.disabled = true; });
           const ok = i === item.ans;
           b.classList.add(ok ? 'ok' : 'bad');
-          fb.textContent = (ok ? 'Betul! +50 Skor. ' : 'Salah (-1 ♥). ') + item.why;
+          fb.textContent = (ok ? 'Betul! +60 Skor. ' : 'Salah (-1 ♥). ') + item.why;
           fb.classList.add('show');
-          beep(ok ? 760 : 160, 0.18, 'triangle', 0.08);
+          beep(ok ? 780 : 165, 0.18, 'triangle', 0.08);
 
           qDone++;
-          if (ok) score += 50;
+          if (ok) score += 60;
           else lives = Math.max(0, lives - 1);
+          if (score > (profile.best || 0)) profile.best = score;
           updateHud();
 
           setTimeout(() => {
             qModal.classList.remove('show');
             paused = false;
             if (lives <= 0) {
-              endGame(false, `3 nyawa habis selepas jawapan salah. Skor akhir ${profile.name}: ${score}.`);
-            } else if (qDone >= QUESTIONS.length) {
-              endGame(true, `Hebat ${profile.name}! Semua 5 soalan berjaya dijawab. Skor akhir: ${score} · Baki nyawa: ${lives}/3.`);
+              endGame('3 nyawa habis selepas jawapan salah.');
             }
-          }, 1500);
+          }, 1350);
         };
         box.appendChild(b);
       });
       qModal.classList.add('show');
     }
 
-    function setDirection(name) {
-      if (name === 'up' && dir.y !== 1) nextDir = { x: 0, y: -1 };
-      if (name === 'down' && dir.y !== -1) nextDir = { x: 0, y: 1 };
-      if (name === 'left' && dir.x !== 1) nextDir = { x: -1, y: 0 };
-      if (name === 'right' && dir.x !== -1) nextDir = { x: 1, y: 0 };
+    function queueDirection(name) {
+      if (!running || paused) return;
+      const map = {
+        up: { x: 0, y: -1 },
+        down: { x: 0, y: 1 },
+        left: { x: -1, y: 0 },
+        right: { x: 1, y: 0 }
+      };
+      const nd = map[name];
+      if (!nd) return;
+      const last = dirQueue.length ? dirQueue[dirQueue.length - 1] : currentDir;
+      if (nd.x === -last.x && nd.y === -last.y) return;
+      if (nd.x === last.x && nd.y === last.y) return;
+      if (dirQueue.length < 2) dirQueue.push(nd);
     }
 
     window.addEventListener('keydown', e => {
       const k = e.key.toLowerCase();
-      if (k === 'w' || e.key === 'ArrowUp') setDirection('up');
-      if (k === 's' || e.key === 'ArrowDown') setDirection('down');
-      if (k === 'a' || e.key === 'ArrowLeft') setDirection('left');
-      if (k === 'd' || e.key === 'ArrowRight') setDirection('right');
+      if (k === 'w' || e.key === 'ArrowUp') { e.preventDefault(); queueDirection('up'); }
+      if (k === 's' || e.key === 'ArrowDown') { e.preventDefault(); queueDirection('down'); }
+      if (k === 'a' || e.key === 'ArrowLeft') { e.preventDefault(); queueDirection('left'); }
+      if (k === 'd' || e.key === 'ArrowRight') { e.preventDefault(); queueDirection('right'); }
     });
 
     document.querySelectorAll('.tbtn').forEach(btn => {
       btn.addEventListener('pointerdown', e => {
         e.preventDefault();
-        setDirection(btn.dataset.dir);
+        queueDirection(btn.dataset.dir);
       });
     });
 
-    // Swipe support for Phone/iPad/Tablet
-    let swipeX = 0, swipeY = 0;
+    // Swipe support
+    let swipeStart = null;
     const swArea = $('stageWrap');
-    swArea.addEventListener('pointerdown', e => { swipeX = e.clientX; swipeY = e.clientY; });
+    swArea.addEventListener('pointerdown', e => { swipeStart = { x: e.clientX, y: e.clientY }; });
     swArea.addEventListener('pointerup', e => {
-      const dx = e.clientX - swipeX, dy = e.clientY - swipeY;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 26) return;
-      if (Math.abs(dx) > Math.abs(dy)) setDirection(dx > 0 ? 'right' : 'left');
-      else setDirection(dy > 0 ? 'down' : 'up');
+      if (!swipeStart) return;
+      const dx = e.clientX - swipeStart.x, dy = e.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      if (Math.abs(dx) > Math.abs(dy)) queueDirection(dx > 0 ? 'right' : 'left');
+      else queueDirection(dy > 0 ? 'down' : 'up');
     });
 
     function loseLife(reason) {
@@ -787,40 +895,58 @@
       beep(140, 0.25, 'sawtooth', 0.08);
       updateHud();
       if (lives <= 0) {
-        endGame(false, `${reason} Semua 3 nyawa telah habis. Skor akhir: ${score}.`);
+        endGame(reason);
       } else {
         resetSnake();
       }
     }
 
     function step() {
-      dir = nextDir;
-      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+      if (dirQueue.length) currentDir = dirQueue.shift();
+      const head = { x: snake[0].x + currentDir.x, y: snake[0].y + currentDir.y };
 
-      if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || snake.some(s => s.x === head.x && s.y === head.y)) {
-        loseLife('Ular terlanggar dinding atau badan sendiri!');
+      // Border collision check
+      if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
+        loseLife('Ular terlanggar sempadan arena.');
+        return;
+      }
+
+      const willEatSmall = smallFood && head.x === smallFood.x && head.y === smallFood.y;
+      const willEatBig = bigFood && head.x === bigFood.x && head.y === bigFood.y;
+      const bodyToCheck = willEatSmall ? snake : snake.slice(0, -1);
+
+      if (bodyToCheck.some(seg => seg.x === head.x && seg.y === head.y)) {
+        loseLife('Ular terlanggar badan sendiri.');
         return;
       }
 
       snake.unshift(head);
 
-      if (bigFood && head.x === bigFood.x && head.y === bigFood.y) {
-        bigFood = null;
+      if (willEatBig) {
+        bigFood = null; bigFoodLife = 0;
         beep(880, 0.12, 'triangle', 0.07);
         openBigFoodQuiz();
         return;
       }
 
-      if (smallFood && head.x === smallFood.x && head.y === smallFood.y) {
+      if (willEatSmall) {
         score += 10; smallEaten++;
+        if (score > (profile.best || 0)) profile.best = score;
         beep(640, 0.07, 'square', 0.05);
         smallFood = randomEmptyCell();
-        if (!bigFood && smallEaten % 2 === 0 && qDone < QUESTIONS.length) {
+        // Big food appears less frequently (every 6 small orbs)
+        if (!bigFood && smallEaten % 6 === 0) {
           bigFood = randomEmptyCell();
+          bigFoodLife = 65; // ticks before fading
         }
         updateHud();
       } else {
         snake.pop();
+      }
+
+      if (bigFood) {
+        bigFoodLife--;
+        if (bigFoodLife <= 0) { bigFood = null; }
       }
     }
 
@@ -831,76 +957,94 @@
       gCanvas.width = W * dpr; gCanvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Background themes
-      if (profile.bg === 'nokia') {
-        ctx.fillStyle = '#9bbc0f'; ctx.fillRect(0, 0, W, H);
-      } else if (profile.bg === 'stars') {
-        ctx.fillStyle = '#070b18'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(255,255,255,0.45)';
-        for (let i = 0; i < 40; i++) {
-          const sx = (i * 97) % W, sy = (i * 53) % H;
-          ctx.fillRect(sx, sy, 2, 2);
-        }
-      } else {
-        const g = ctx.createLinearGradient(0, 0, W, H);
-        g.addColorStop(0, '#091424'); g.addColorStop(1, '#0d2638');
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // Outer starfield
+      ctx.fillStyle = profile.bg === 'nokia' ? '#1c2b12' : '#050a14';
+      ctx.fillRect(0, 0, W, H);
+
+      if (profile.bg !== 'nokia') {
+        stars.forEach(st => {
+          const sx = st.x % W, sy = st.y % H;
+          ctx.globalAlpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(now * 0.003 + st.tw));
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath(); ctx.arc(sx, sy, st.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
       }
 
-      const cell = Math.floor(Math.min((W - 20) / COLS, (H - 20) / ROWS));
+      const cell = Math.floor(Math.min((W - 24) / COLS, (H - 24) / ROWS));
       const ox = Math.floor((W - cell * COLS) / 2);
       const oy = Math.floor((H - cell * ROWS) / 2);
 
-      // Grid lines
-      ctx.strokeStyle = profile.bg === 'nokia' ? 'rgba(15, 56, 15, 0.14)' : 'rgba(255,255,255,0.06)';
+      // Playfield box with clear border
+      ctx.fillStyle = profile.bg === 'nokia' ? '#9bbc0f' : (profile.bg === 'cyber' ? 'rgba(9, 24, 42, 0.92)' : 'rgba(7, 15, 29, 0.86)');
+      ctx.fillRect(ox, oy, cell * COLS, cell * ROWS);
+
+      ctx.strokeStyle = profile.bg === 'nokia' ? '#0f380f' : 'rgba(74, 222, 128, 0.65)';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(ox, oy, cell * COLS, cell * ROWS);
+
+      // Subtle grid
+      ctx.strokeStyle = profile.bg === 'nokia' ? 'rgba(15, 56, 15, 0.14)' : 'rgba(255,255,255,0.05)';
       ctx.lineWidth = 1;
-      for (let x = 0; x <= COLS; x++) {
+      for (let x = 1; x < COLS; x++) {
         ctx.beginPath(); ctx.moveTo(ox + x * cell, oy); ctx.lineTo(ox + x * cell, oy + ROWS * cell); ctx.stroke();
       }
-      for (let y = 0; y <= ROWS; y++) {
+      for (let y = 1; y < ROWS; y++) {
         ctx.beginPath(); ctx.moveTo(ox, oy + y * cell); ctx.lineTo(ox + COLS * cell, oy + y * cell); ctx.stroke();
       }
 
-      // Small food
+      // Small food (clear ring + orb)
       if (smallFood) {
         const fx = ox + smallFood.x * cell + cell / 2;
         const fy = oy + smallFood.y * cell + cell / 2;
-        ctx.fillStyle = profile.bg === 'nokia' ? '#0f380f' : '#4ade80';
+        ctx.fillStyle = profile.bg === 'nokia' ? '#0f380f' : '#22c55e';
         ctx.beginPath(); ctx.arc(fx, fy, cell * 0.28, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
+        ctx.stroke();
       }
 
-      // Big food (pulsing quiz orb)
+      // Big food (pulsing quiz star)
       if (bigFood) {
         const bx = ox + bigFood.x * cell + cell / 2;
         const by = oy + bigFood.y * cell + cell / 2;
         const pulse = 1 + Math.sin(now * 0.008) * 0.14;
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.scale(pulse, pulse);
         ctx.fillStyle = '#facc15';
-        ctx.beginPath(); ctx.arc(bx, by, cell * 0.42 * pulse, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0b0b0d';
-        ctx.font = `700 ${Math.max(10, Math.floor(cell * 0.46))}px Chakra Petch, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('?', bx, by + 1);
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? cell * 0.46 : cell * 0.22;
+          const ang = (i * Math.PI) / 5 - Math.PI / 2;
+          if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+          else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
       }
 
       // Snake
       const s = getSkin();
       snake.forEach((seg, i) => {
-        const sx = ox + seg.x * cell + 1;
-        const sy = oy + seg.y * cell + 1;
+        const sx = ox + seg.x * cell + 1.5;
+        const sy = oy + seg.y * cell + 1.5;
         ctx.fillStyle = i === 0 ? s.head : s.body;
         ctx.beginPath();
-        ctx.roundRect(sx, sy, cell - 2, cell - 2, i === 0 ? 6 : 4);
+        ctx.roundRect(sx, sy, cell - 3, cell - 3, i === 0 ? 6 : 4);
         ctx.fill();
         if (i === 0) {
           ctx.fillStyle = s.eye;
-          ctx.fillRect(sx + cell * 0.55, sy + cell * 0.22, 4, 4);
-          ctx.fillRect(sx + cell * 0.55, sy + cell * 0.60, 4, 4);
+          ctx.fillRect(sx + cell * 0.52, sy + cell * 0.20, 4, 4);
+          ctx.fillRect(sx + cell * 0.52, sy + cell * 0.58, 4, 4);
         }
       });
     }
 
     function loop(now) {
-      if (running && !paused && now - lastStep > 160) {
+      const speedMs = Math.max(95, 165 - Math.floor(score / 120) * 8);
+      if (running && !paused && now - lastStep >= speedMs) {
         lastStep = now;
         step();
       }
