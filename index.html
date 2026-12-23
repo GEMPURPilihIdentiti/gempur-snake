@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GEMPUR SNAKE // Retro Integrity Edition</title>
+  <title>GEMPUR SNAKE // Edisi Integriti Retro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #050a14;
-      --panel: rgba(10, 19, 34, 0.84);
+      --panel: rgba(10, 19, 34, 0.86);
       --line: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -33,7 +33,7 @@
       position: relative;
       z-index: 1;
       height: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -48,6 +48,7 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
+    .brand-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .brand-pill {
       display: inline-flex;
       align-items: center;
@@ -61,6 +62,23 @@
       font-size: 0.82rem;
       letter-spacing: 0.08em;
       box-shadow: 0 8px 24px rgba(74, 222, 128, 0.28);
+    }
+    .pad-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--panel);
+      border: 1.5px solid var(--line);
+      color: var(--muted);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .pad-status.connected {
+      border-color: var(--accent);
+      color: var(--accent);
     }
     .top-actions { display: flex; gap: 0.45rem; }
     .ghost-btn {
@@ -89,7 +107,7 @@
       padding: 0.25rem 0;
     }
     .menu-left {
-      background: linear-gradient(160deg, rgba(12, 24, 44, 0.76), rgba(7, 13, 25, 0.88));
+      background: linear-gradient(160deg, rgba(12, 24, 44, 0.78), rgba(7, 13, 25, 0.9));
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 24px;
       padding: 1.2rem;
@@ -122,7 +140,19 @@
       -webkit-text-fill-color: transparent;
       display: block;
     }
-    .menu-left p { color: #cbd5e1; font-size: 0.92rem; margin: 0.6rem 0 0.9rem; line-height: 1.48; }
+    .menu-left p { color: #cbd5e1; font-size: 0.92rem; margin: 0.6rem 0 0.85rem; line-height: 1.5; }
+
+    .console-guide {
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 14px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .console-guide strong { color: var(--yellow); font-family: 'Chakra Petch', sans-serif; }
 
     .stats-strip {
       display: grid;
@@ -141,7 +171,7 @@
 
     .preview-box {
       position: relative;
-      height: 205px;
+      height: 195px;
       border-radius: 18px;
       overflow: hidden;
       border: 1.5px solid rgba(74, 222, 128, 0.45);
@@ -249,7 +279,7 @@
       box-shadow: 0 14px 30px rgba(74, 222, 128, 0.3);
     }
     .play-btn:hover { transform: translateY(-1px); }
-    .hint { font-size: 0.77rem; color: var(--muted); line-height: 1.42; }
+    .hint { font-size: 0.77rem; color: var(--muted); line-height: 1.48; }
 
     /* GAME SCREEN */
     .game-screen {
@@ -287,11 +317,26 @@
     }
     #gameCanvas { width: 100%; height: 100%; display: block; }
 
+    .live-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+    .live-controls-bar strong { color: var(--yellow); font-family: 'Chakra Petch', sans-serif; }
+
     /* QUIZ MODAL */
     .q-modal {
       position: absolute;
       inset: 0;
-      background: rgba(5, 10, 20, 0.9);
+      background: rgba(5, 10, 20, 0.92);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -302,13 +347,14 @@
     .q-modal.show { display: flex; }
     .q-card {
       width: 100%;
-      max-width: 570px;
+      max-width: 590px;
       background: #0d1a2e;
       border: 2px solid var(--yellow);
       border-radius: 18px;
       padding: 1.25rem;
       box-shadow: 0 24px 60px rgba(0,0,0,0.75);
     }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.55rem; }
     .q-tag {
       display: inline-block;
       font-family: 'Chakra Petch', sans-serif;
@@ -320,9 +366,13 @@
       color: #0b0b0d;
       padding: 0.22rem 0.68rem;
       border-radius: 999px;
-      margin-bottom: 0.55rem;
     }
-    .q-card h3 { font-size: 1.03rem; line-height: 1.42; margin-bottom: 0.85rem; }
+    .q-map-note {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+    .q-card h3 { font-size: 1.04rem; line-height: 1.45; margin-bottom: 0.85rem; }
     .q-opts { display: grid; gap: 0.5rem; }
     .q-btn {
       width: 100%;
@@ -355,7 +405,7 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(5, 10, 20, 0.9);
+      background: rgba(5, 10, 20, 0.92);
       backdrop-filter: blur(8px);
       display: none;
       flex-direction: column;
@@ -368,7 +418,7 @@
     }
     .overlay.show { display: flex; }
     .overlay h2 { font-family: 'Chakra Petch', sans-serif; font-size: 2.25rem; color: var(--accent); }
-    .overlay p { color: #e2e8f0; max-width: 460px; font-size: 0.96rem; line-height: 1.45; }
+    .overlay p { color: #e2e8f0; max-width: 460px; font-size: 0.96rem; line-height: 1.5; }
     .ov-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
 
     /* TOUCH D-PAD */
@@ -420,24 +470,32 @@
 
   <div class="app">
     <div class="topbar">
-      <div class="brand-pill">GEMPUR SNAKE · UNLIMITED</div>
+      <div class="brand-group">
+        <div class="brand-pill">GEMPUR SNAKE · TANPA HAD</div>
+        <div class="pad-status" id="padStatus">Console: Tiada sambungan</div>
+      </div>
       <div class="top-actions">
         <button class="ghost-btn" id="soundBtn" type="button">SFX: ON</button>
-        <button class="ghost-btn" id="backTopBtn" type="button" style="display:none;">← Backpage</button>
+        <button class="ghost-btn" id="backTopBtn" type="button" style="display:none;">← Menu Utama</button>
       </div>
     </div>
 
     <!-- MAIN PAGE -->
     <section class="menu-screen" id="menuScreen">
       <div class="menu-left">
-        <div class="menu-kicker">Nokia Retro · Integriti Tanpa Had</div>
+        <div class="menu-kicker">Gaya Nokia · Kuiz Integriti</div>
         <h1>Gempur <span>Snake</span></h1>
-        <p>Main <strong>sampai mati</strong> (langgar dinding atau badan sendiri). Mula jauh lebih perlahan di Level 1, kemudian <strong>semakin laju ikut level</strong>. Hilang 1 nyawa tetap kekalkan panjang ular.</p>
+        <p>Teruskan bermain sehingga semua nyawa habis. Kelajuan bermula perlahan di Tahap 1 dan meningkat mengikut tahap. Jika hilang satu nyawa, panjang ular tetap dikekalkan.</p>
+
+        <div class="console-guide">
+          <div><strong>Gerak Console:</strong> Y = Atas · B = Kanan · A = Bawah · X = Kiri</div>
+          <div><strong>Jawab Kuiz Console:</strong> A = Pilihan A · B = Pilihan B · X = Pilihan C · Y = Pilihan D</div>
+        </div>
 
         <div class="stats-strip">
-          <div class="stat-box"><span>Rekod Terbaik</span><strong id="bestScoreTxt">0</strong></div>
-          <div class="stat-box"><span>Nyawa Mula</span><strong>3 ♥</strong></div>
-          <div class="stat-box"><span>Mod Kuiz</span><strong>Unlimited</strong></div>
+          <div class="stat-box"><span>Skor Tertinggi</span><strong id="bestScoreTxt">0</strong></div>
+          <div class="stat-box"><span>Nyawa Awal</span><strong>3 ♥</strong></div>
+          <div class="stat-box"><span>Mod Kuiz</span><strong>Tanpa Had</strong></div>
         </div>
 
         <div class="preview-box">
@@ -449,7 +507,7 @@
       <div class="custom-card">
         <div class="field">
           <label for="playerName">Nama Pemain</label>
-          <input class="text-in" id="playerName" maxlength="24" placeholder="Masukkan nama..." autocomplete="off" />
+          <input class="text-in" id="playerName" maxlength="24" placeholder="Masukkan nama anda..." autocomplete="off" />
         </div>
 
         <div class="field">
@@ -458,7 +516,7 @@
         </div>
 
         <div class="field">
-          <label>Latar Belakang Arena</label>
+          <label>Tema Arena</label>
           <div class="bg-row" id="bgRow">
             <button type="button" class="bg-btn active" data-bg="stars">Malam Bintang</button>
             <button type="button" class="bg-btn" data-bg="cyber">Grid Siber</button>
@@ -468,8 +526,8 @@
 
         <button class="play-btn" id="startBtn" type="button">Mula Permainan (3 ♥)</button>
         <div class="hint">
-          Laptop: <strong>WASD / Arrow Keys</strong> · Phone/iPad/Tablet: <strong>Swipe</strong> atau D-pad bawah<br>
-          Orb kecil: <strong>+10</strong> (Naik Level setiap 6 orb) · Bintang Besar (★): <strong>Kuiz (+60)</strong>
+          Papan kekunci: <strong>WASD / Anak Panah</strong> · Sentuh: <strong>Swipe / D-Pad</strong><br>
+          Orb kecil: <strong>+10</strong> (Naik tahap setiap 6 orb) · Bintang Besar (★): <strong>Kuiz (+60)</strong>
         </div>
       </div>
     </section>
@@ -478,7 +536,7 @@
     <section class="game-screen" id="gameScreen">
       <div class="hud">
         <div class="hearts" id="heartsTxt">♥♥♥</div>
-        <div class="mid-hud" id="quizHud">Level 1 · Kuiz: 0</div>
+        <div class="mid-hud" id="quizHud">Tahap 1 · Kuiz: 0</div>
         <div class="right-hud" id="scoreHud">Skor: 0</div>
       </div>
 
@@ -488,7 +546,10 @@
         <!-- QUIZ MODAL -->
         <div class="q-modal" id="qModal">
           <div class="q-card">
-            <span class="q-tag" id="qTag">BINTANG BESAR · KUIZ INTEGRITI</span>
+            <div class="q-top">
+              <span class="q-tag" id="qTag">BINTANG BESAR · KUIZ INTEGRITI</span>
+              <span class="q-map-note">Console: A→A · B→B · X→C · Y→D</span>
+            </div>
             <h3 id="qText"></h3>
             <div class="q-opts" id="qOpts"></div>
             <div class="q-feedback" id="qFeedback"></div>
@@ -497,13 +558,18 @@
 
         <!-- GAME OVER OVERLAY -->
         <div class="overlay" id="overlay">
-          <h2 id="ovTitle">GAME OVER</h2>
+          <h2 id="ovTitle">PERMAINAN TAMAT</h2>
           <p id="ovSub"></p>
           <div class="ov-actions">
-            <button class="play-btn" style="width:auto;padding:0.74rem 1.45rem;" id="retryBtn" type="button">Main Semula</button>
-            <button class="ghost-btn" id="ovMenuBtn" type="button">Kembali ke Main Page</button>
+            <button class="play-btn" style="width:auto;padding:0.74rem 1.45rem;" id="retryBtn" type="button">Main Semula (A)</button>
+            <button class="ghost-btn" id="ovMenuBtn" type="button">Kembali ke Menu</button>
           </div>
         </div>
+      </div>
+
+      <div class="live-controls-bar">
+        <span><strong>Console Gerak:</strong> Y=Atas · B=Kanan · A=Bawah · X=Kiri</span>
+        <span><strong>Console Kuiz:</strong> A=A · B=B · X=C · Y=D</span>
       </div>
 
       <div class="controls">
@@ -528,80 +594,80 @@
 
     const QUESTION_BANK = [
       {
-        q: 'Murid boleh memasuki bilik stor sekolah tanpa kebenaran sekiranya pintunya tidak berkunci.',
-        opts: ['A. Betul.', 'B. Salah.'],
+        q: 'Adakah murid dibenarkan masuk ke bilik stor sekolah tanpa kebenaran jika pintunya tidak berkunci?',
+        opts: ['A. Ya, dibenarkan.', 'B. Tidak, tetap perlu kebenaran.'],
         ans: 1,
-        why: 'Pintu tidak berkunci tidak memberi kebenaran masuk; izin pihak sekolah tetap diperlukan.'
+        why: 'Pintu yang tidak berkunci bukan lesen untuk masuk; kebenaran guru atau pihak sekolah tetap wajib.'
       },
       {
-        q: 'Mengapakah murid tidak digalakkan menyebarkan gambar individu yang disyaki melakukan salah laku?',
-        opts: ['A. Supaya guru tidak tahu.', 'B. Mengelakkan maklumat tidak sahih dan fitnah.', 'C. Supaya tidak perlu melapor.', 'D. Melindungi barang hilang.'],
+        q: 'Mengapa murid tidak digalakkan memuat naik gambar individu yang disyaki melakukan salah laku?',
+        opts: ['A. Supaya guru tidak menyedarinya.', 'B. Untuk mengelakkan fitnah dan maklumat tidak sah.', 'C. Agar tidak perlu membuat laporan.', 'D. Untuk menyembunyikan barang hilang.'],
         ans: 1,
-        why: 'Penyebaran gambar tanpa pengesahan menjejaskan privasi dan mencetuskan fitnah.'
+        why: 'Gambar tanpa pengesahan boleh mencetuskan fitnah dan menjejaskan privasi seseorang.'
       },
       {
-        q: 'Jika kamu berada berhampiran kejadian yang mengancam keselamatan, apakah keutamaan kamu?',
-        opts: ['A. Mendekati untuk merakam video.', 'B. Cuba menangkap individu.', 'C. Bergerak ke tempat selamat dan memaklumkan guru.', 'D. Mengajak rakan melihat.'],
+        q: 'Jika kamu berada berhampiran insiden yang mengancam keselamatan, apakah tindakan paling utama?',
+        opts: ['A. Menghampiri untuk merakam video.', 'B. Cuba menahan suspek sendiri.', 'C. Beredar ke tempat selamat dan maklumkan guru.', 'D. Mengajak rakan berkumpul melihat.'],
         ans: 2,
-        why: 'Keselamatan diri diutamakan sebelum mendapatkan bantuan pihak berwajib.'
+        why: 'Keselamatan diri perlu diutamakan sebelum melaporkan kepada pihak berwajib.'
       },
       {
-        q: 'Rakan kamu mengajak kamu mengambil barang milik murid lain tanpa kebenaran. Tindakan berintegriti ialah:',
-        opts: ['A. Menolak ajakan tersebut.', 'B. Mengikut kerana takut.', 'C. Membantu menyembunyikan.', 'D. Mendiamkan diri.'],
+        q: 'Rakan mengajak kamu mengambil barang milik murid lain tanpa izin. Sikap berintegriti ialah:',
+        opts: ['A. Menolak ajakan tersebut.', 'B. Mengikut kerana takut.', 'C. Membantu menyembunyikan barang.', 'D. Mendiamkan diri sahaja.'],
         ans: 0,
-        why: 'Menolak ajakan mencuri menunjukkan integriti dan keberanian mempertahankan perkara betul.'
+        why: 'Menolak perbuatan mencuri menunjukkan integriti dan keberanian mempertahankan perkara betul.'
       },
       {
-        q: 'Apakah maksud menceroboh kawasan larangan?',
-        opts: ['A. Memasuki kawasan dibenarkan.', 'B. Memasuki kawasan tanpa kebenaran.', 'C. Menghadiri aktiviti sekolah.', 'D. Guna kemudahan awam.'],
+        q: 'Apakah yang dimaksudkan dengan menceroboh kawasan larangan?',
+        opts: ['A. Masuk ke kawasan yang dibenarkan.', 'B. Memasuki kawasan terlarang tanpa kebenaran.', 'C. Menyertai aktiviti rasmi sekolah.', 'D. Menggunakan kemudahan awam.'],
         ans: 1,
-        why: 'Menceroboh ialah memasuki kawasan terlarang tanpa izin.'
+        why: 'Menceroboh bermaksud memasuki kawasan terhad tanpa izin.'
       },
       {
-        q: 'Kamu menjumpai telefon bimbit di kantin sekolah. Apakah langkah paling wajar?',
-        opts: ['A. Menyimpannya di rumah.', 'B. Menyerahkan kepada guru/pejabat.', 'C. Memeriksa mesej pemilik.', 'D. Membiarkannya di meja.'],
+        q: 'Kamu menjumpai telefon bimbit di kantin. Apakah langkah paling wajar?',
+        opts: ['A. Menyimpannya di rumah.', 'B. Menyerahkannya kepada guru atau pejabat.', 'C. Membuka mesej pemilik.', 'D. Membiarkannya di meja.'],
         ans: 1,
-        why: 'Menyerahkan barang jumpaan kepada pihak sekolah memudahkan pemulangan kepada pemilik.'
+        why: 'Menyerahkan barang temuan kepada pihak sekolah memudahkan urusan pemulangan.'
       },
       {
-        q: 'Rakan meminta kamu menipu kehadiran dalam buku rekod kelas. Sikap amanah ialah:',
-        opts: ['A. Menulis nama rakan.', 'B. Menolak dan menerangkan aturan.', 'C. Meminta bayaran.', 'D. Mengubah tarikh.'],
+        q: 'Rakan meminta kamu menandatangani kehadiran bagi pihaknya. Tindakan amanah ialah:',
+        opts: ['A. Menolong menandatangani.', 'B. Menolak dan menerangkan peraturan.', 'C. Meminta bayaran.', 'D. Mengubah tarikh jadual.'],
         ans: 1,
-        why: 'Kejujuran dalam rekod rasmi menjaga kepercayaan warga sekolah.'
+        why: 'Rekod kehadiran mesti jujur agar kepercayaan warga sekolah terpelihara.'
       },
       {
-        q: 'Kunci pendua makmal tertinggal di pintu yang terbuka. Apa tindakan terbaik?',
-        opts: ['A. Mengambil kunci untuk simpanan peribadi.', 'B. Melaporkan segera kepada guru/ketua makmal.', 'C. Mengajak rakan masuk.', 'D. Mengabaikannya.'],
+        q: 'Kunci makmal tertinggal pada pintu yang terbuka. Apa yang patut kamu lakukan?',
+        opts: ['A. Mengambil kunci untuk disimpan sendiri.', 'B. Melaporkan segera kepada guru atau ketua makmal.', 'C. Mengajak rakan masuk.', 'D. Membiarkannya tanpa tindakan.'],
         ans: 1,
-        why: 'Laporan segera mengelakkan akses tidak sah dan kerosakan peralatan.'
+        why: 'Laporan awal membantu mencegah pencerobohan dan kerosakan peralatan.'
       },
       {
-        q: 'Benar atau salah: Mengambil pemadam rakan di atas meja tanpa izin tetap dikira mencuri.',
+        q: 'Mengambil pemadam rakan di atas meja tanpa kebenaran tetap dikira mencuri.',
         opts: ['A. Betul.', 'B. Salah.'],
         ans: 0,
-        why: 'Walaupun kecil, mengambil barang orang lain tanpa izin tetap salah laku.'
+        why: 'Nilai barang tidak mengubah status perbuatan; mengambil tanpa izin tetap salah laku.'
       },
       {
-        q: 'Apakah maklumat paling penting dalam laporan kejadian mencurigakan?',
-        opts: ['A. Pendapat peribadi.', 'B. Kejadian, lokasi dan masa.', 'C. Khabar angin rakan.', 'D. Andaian niat.'],
+        q: 'Apakah butiran paling penting apabila melaporkan kejadian mencurigakan?',
+        opts: ['A. Pendapat peribadi.', 'B. Jenis kejadian, lokasi dan masa.', 'C. Khabar angin rakan.', 'D. Andaian niat pelaku.'],
         ans: 1,
-        why: 'Fakta yang tepat membantu tindakan susulan berjalan lancar.'
+        why: 'Maklumat fakta memudahkan pihak sekolah mengambil tindakan yang tepat.'
       },
       {
-        q: 'Kamu ternampak kesan umpil pada pagar belakang sekolah. Apa patut dibuat?',
-        opts: ['A. Memanjat masuk untuk menyiasat.', 'B. Menjauhkan diri dan maklumkan pengawal/guru.', 'C. Merakam siaran langsung.', 'D. Membiarkan sahaja.'],
+        q: 'Kamu melihat kesan umpil pada pagar belakang sekolah. Apa tindakan terbaik?',
+        opts: ['A. Memanjat masuk untuk menyiasat.', 'B. Menjauhkan diri dan maklumkan pengawal atau guru.', 'C. Membuat siaran langsung.', 'D. Mengabaikannya.'],
         ans: 1,
-        why: 'Keselamatan diri dan pelaporan rasmi adalah keutamaan.'
+        why: 'Elakkan risiko bahaya dan salurkan maklumat kepada pihak bertanggungjawab.'
       },
       {
         q: 'Mengapa peraturan kawasan larangan perlu dipatuhi di sekolah?',
-        opts: ['A. Menyusahkan murid.', 'B. Melindungi keselamatan dan peralatan.', 'C. Mengurangkan aktiviti.', 'D. Menambah kerja guru.'],
+        opts: ['A. Untuk menyukarkan pergerakan murid.', 'B. Untuk melindungi keselamatan dan aset sekolah.', 'C. Untuk mengurangkan aktiviti.', 'D. Untuk menambah tugasan guru.'],
         ans: 1,
-        why: 'Kawasan larangan melindungi murid daripada bahaya dan menjaga aset sekolah.'
+        why: 'Kawasan larangan diwujudkan bagi mengelakkan kemalangan dan menjaga peralatan.'
       }
     ];
 
-    const STORE_KEY = 'gempur_snake_v5';
+    const STORE_KEY = 'gempur_snake_v6';
     const profile = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
       name: 'Pemain', skin: 'cyber', bg: 'stars', best: 0
     };
@@ -726,18 +792,12 @@
     let snake = [], currentDir = { x: 1, y: 0 }, dirQueue = [];
     let smallFood = null, bigFood = null, bigFoodLife = 0, smallEaten = 0;
     let lives = 3, score = 0, qDone = 0, qDeck = [];
-    let running = false, paused = false, lastStep = 0, raf = null;
+    let running = false, paused = false, quizLocked = false, lastStep = 0, raf = null;
     let reviveFlashUntil = 0;
+    let currentQuizButtons = [];
 
-    function getLevel() {
-      return Math.floor(smallEaten / 6) + 1;
-    }
-
-    // Mula sangat perlahan (275ms) untuk first starter, kemudian semakin laju ikut level
-    function getSpeedMs() {
-      const level = getLevel();
-      return Math.max(95, 275 - (level - 1) * 18);
-    }
+    function getLevel() { return Math.floor(smallEaten / 6) + 1; }
+    function getSpeedMs() { return Math.max(95, 275 - (getLevel() - 1) * 18); }
 
     function shuffleQuestions() {
       qDeck = QUESTION_BANK.map((_, i) => i);
@@ -746,7 +806,6 @@
         [qDeck[i], qDeck[j]] = [qDeck[j], qDeck[i]];
       }
     }
-
     function nextQuestion() {
       if (qDeck.length === 0) shuffleQuestions();
       return QUESTION_BANK[qDeck.pop()];
@@ -774,7 +833,6 @@
       dirQueue = [];
     }
 
-    // Kekalkan kepanjangan ular semasa hilang 1 nyawa, susun dalam laluan selamat
     function respawnKeepLength() {
       const keepLen = Math.max(3, snake.length);
       const midY = Math.floor(ROWS / 2);
@@ -782,12 +840,8 @@
       const nextSnake = [];
       for (let i = 0; i < keepLen; i++) {
         const x = headX - i;
-        if (x >= 0) {
-          nextSnake.push({ x, y: midY });
-        } else {
-          const wrapY = (midY + 1) % ROWS;
-          nextSnake.push({ x: Math.abs(x) - 1, y: wrapY });
-        }
+        if (x >= 0) nextSnake.push({ x, y: midY });
+        else nextSnake.push({ x: Math.abs(x) - 1, y: (midY + 1) % ROWS });
       }
       snake = nextSnake;
       currentDir = { x: 1, y: 0 };
@@ -797,7 +851,7 @@
 
     function updateHud() {
       $('heartsTxt').textContent = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
-      $('quizHud').textContent = `Level ${getLevel()} · Kuiz: ${qDone}`;
+      $('quizHud').textContent = `Tahap ${getLevel()} · Kuiz: ${qDone}`;
       $('scoreHud').textContent = `Skor: ${score}`;
     }
 
@@ -818,14 +872,14 @@
       bigFood = null; bigFoodLife = 0;
       updateHud();
 
-      running = true; paused = false;
+      running = true; paused = false; quizLocked = false;
       lastStep = performance.now();
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(loop);
     }
 
     function backToMenu() {
-      running = false; paused = false;
+      running = false; paused = false; quizLocked = false;
       cancelAnimationFrame(raf);
       gameScreen.style.display = 'none';
       menuScreen.style.display = 'grid';
@@ -834,51 +888,65 @@
     }
 
     function endGame(reason) {
-      running = false; paused = false;
+      running = false; paused = false; quizLocked = false;
       if (score > (profile.best || 0)) profile.best = score;
       saveProfile();
       const playerLabel = profile.name.trim() || 'Pemain';
-      $('ovTitle').textContent = 'GAME OVER';
-      $('ovSub').textContent = `${reason} Skor akhir ${playerLabel}: ${score} · Level ${getLevel()} · Kuiz: ${qDone} · Rekod: ${profile.best}.`;
+      $('ovTitle').textContent = 'PERMAINAN TAMAT';
+      $('ovSub').textContent = `${reason} Skor akhir ${playerLabel}: ${score} · Tahap ${getLevel()} · Kuiz: ${qDone} · Rekod: ${profile.best}.`;
       overlay.classList.add('show');
     }
 
     function openBigFoodQuiz() {
       paused = true;
+      quizLocked = false;
       const item = nextQuestion();
       $('qTag').textContent = `BINTANG BESAR · KUIZ #${qDone + 1}`;
       $('qText').textContent = item.q;
       const box = $('qOpts'); box.innerHTML = '';
       const fb = $('qFeedback'); fb.classList.remove('show'); fb.textContent = '';
+      currentQuizButtons = [];
 
+      const faceLabels = ['A', 'B', 'X', 'Y'];
       item.opts.forEach((optText, i) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'q-btn'; b.textContent = optText;
-        b.onclick = () => {
-          box.querySelectorAll('button').forEach(x => { x.disabled = true; });
-          const ok = i === item.ans;
-          b.classList.add(ok ? 'ok' : 'bad');
-          fb.textContent = (ok ? 'Betul! +60 Skor. ' : 'Salah (-1 ♥). ') + item.why;
-          fb.classList.add('show');
-          beep(ok ? 780 : 165, 0.18, 'triangle', 0.08);
-
-          qDone++;
-          if (ok) score += 60;
-          else lives = Math.max(0, lives - 1);
-          if (score > (profile.best || 0)) profile.best = score;
-          updateHud();
-
-          setTimeout(() => {
-            qModal.classList.remove('show');
-            paused = false;
-            if (lives <= 0) {
-              endGame('3 nyawa habis selepas jawapan salah.');
-            }
-          }, 1350);
-        };
+        b.type = 'button';
+        b.className = 'q-btn';
+        b.textContent = `${optText}  [Console: ${faceLabels[i]}]`;
+        b.onclick = () => answerQuiz(i, item);
         box.appendChild(b);
+        currentQuizButtons.push(b);
       });
       qModal.classList.add('show');
+    }
+
+    function answerQuiz(choiceIndex, item) {
+      if (quizLocked || choiceIndex < 0 || choiceIndex >= currentQuizButtons.length) return;
+      quizLocked = true;
+      const box = $('qOpts');
+      const fb = $('qFeedback');
+      const chosenBtn = currentQuizButtons[choiceIndex];
+
+      box.querySelectorAll('button').forEach(x => { x.disabled = true; });
+      const ok = choiceIndex === item.ans;
+      chosenBtn.classList.add(ok ? 'ok' : 'bad');
+      fb.textContent = (ok ? 'Betul! +60 Skor. ' : 'Kurang tepat (-1 ♥). ') + item.why;
+      fb.classList.add('show');
+      beep(ok ? 780 : 165, 0.18, 'triangle', 0.08);
+
+      qDone++;
+      if (ok) score += 60;
+      else lives = Math.max(0, lives - 1);
+      if (score > (profile.best || 0)) profile.best = score;
+      updateHud();
+
+      setTimeout(() => {
+        qModal.classList.remove('show');
+        paused = false;
+        quizLocked = false;
+        currentQuizButtons = [];
+        if (lives <= 0) endGame('Semua nyawa telah habis selepas menjawab kuiz.');
+      }, 1350);
     }
 
     function queueDirection(name) {
@@ -889,213 +957,314 @@
         left: { x: -1, y: 0 },
         right: { x: 1, y: 0 }
       };
-      const nd = map[name];
-      if (!nd) return;
+      const next = map[name];
+      if (!next) return;
       const last = dirQueue.length ? dirQueue[dirQueue.length - 1] : currentDir;
-      if (nd.x === -last.x && nd.y === -last.y) return;
-      if (nd.x === last.x && nd.y === last.y) return;
-      if (dirQueue.length < 2) dirQueue.push(nd);
+      if (next.x === -last.x && next.y === -last.y) return;
+      if (next.x === last.x && next.y === last.y) return;
+      if (dirQueue.length < 2) dirQueue.push(next);
     }
 
-    window.addEventListener('keydown', e => {
-      const active = document.activeElement;
-      const tag = active?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active?.isContentEditable || e.isComposing) {
-        return;
-      }
-      if (!running) return;
-      const k = e.key.toLowerCase();
-      if (k === 'w' || e.key === 'ArrowUp') { e.preventDefault(); queueDirection('up'); }
-      if (k === 's' || e.key === 'ArrowDown') { e.preventDefault(); queueDirection('down'); }
-      if (k === 'a' || e.key === 'ArrowLeft') { e.preventDefault(); queueDirection('left'); }
-      if (k === 'd' || e.key === 'ArrowRight') { e.preventDefault(); queueDirection('right'); }
-    });
-
-    document.querySelectorAll('.tbtn').forEach(btn => {
-      btn.addEventListener('pointerdown', e => {
-        e.preventDefault();
-        queueDirection(btn.dataset.dir);
-      });
-    });
-
-    let swipeStart = null;
-    const swArea = $('stageWrap');
-    swArea.addEventListener('pointerdown', e => { swipeStart = { x: e.clientX, y: e.clientY }; });
-    swArea.addEventListener('pointerup', e => {
-      if (!swipeStart) return;
-      const dx = e.clientX - swipeStart.x, dy = e.clientY - swipeStart.y;
-      swipeStart = null;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-      if (Math.abs(dx) > Math.abs(dy)) queueDirection(dx > 0 ? 'right' : 'left');
-      else queueDirection(dy > 0 ? 'down' : 'up');
-    });
-
-    function loseLife(reason) {
-      lives = Math.max(0, lives - 1);
-      beep(140, 0.25, 'sawtooth', 0.08);
-      updateHud();
-      if (lives <= 0) {
-        endGame(reason);
-      } else {
-        respawnKeepLength();
-      }
-    }
-
-    function step() {
+    function stepGame() {
       if (dirQueue.length) currentDir = dirQueue.shift();
-      const head = { x: snake[0].x + currentDir.x, y: snake[0].y + currentDir.y };
+      const head = snake[0];
+      const nextHead = { x: head.x + currentDir.x, y: head.y + currentDir.y };
 
-      if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
-        loseLife('Ular terlanggar sempadan arena.');
-        return;
-      }
+      const hitWall = nextHead.x < 0 || nextHead.x >= COLS || nextHead.y < 0 || nextHead.y >= ROWS;
+      const hitSelf = snake.some((seg, idx) => idx < snake.length - 1 && seg.x === nextHead.x && seg.y === nextHead.y);
 
-      const willEatSmall = smallFood && head.x === smallFood.x && head.y === smallFood.y;
-      const willEatBig = bigFood && head.x === bigFood.x && head.y === bigFood.y;
-      const bodyToCheck = willEatSmall ? snake : snake.slice(0, -1);
-
-      if (bodyToCheck.some(seg => seg.x === head.x && seg.y === head.y)) {
-        loseLife('Ular terlanggar badan sendiri.');
-        return;
-      }
-
-      snake.unshift(head);
-
-      if (willEatBig) {
-        bigFood = null; bigFoodLife = 0;
-        beep(880, 0.12, 'triangle', 0.07);
-        openBigFoodQuiz();
-        return;
-      }
-
-      if (willEatSmall) {
-        const prevLevel = getLevel();
-        score += 10; smallEaten++;
-        const nextLevel = getLevel();
-        if (score > (profile.best || 0)) profile.best = score;
-        if (nextLevel > prevLevel) {
-          beep(720, 0.09, 'triangle', 0.06);
-          setTimeout(() => beep(960, 0.11, 'triangle', 0.06), 85);
-        } else {
-          beep(640, 0.07, 'square', 0.05);
+      if (hitWall || hitSelf) {
+        beep(150, 0.22, 'sawtooth', 0.08);
+        lives = Math.max(0, lives - 1);
+        updateHud();
+        if (lives <= 0) {
+          endGame(hitWall ? 'Ular terkena dinding arena.' : 'Ular terkena badan sendiri.');
+          return;
         }
+        respawnKeepLength();
+        return;
+      }
+
+      const ateSmall = smallFood && nextHead.x === smallFood.x && nextHead.y === smallFood.y;
+      const ateBig = bigFood && nextHead.x === bigFood.x && nextHead.y === bigFood.y;
+
+      snake.unshift(nextHead);
+      if (!ateSmall && !ateBig) snake.pop();
+
+      if (ateSmall) {
+        smallEaten++;
+        score += 10;
+        if (score > (profile.best || 0)) profile.best = score;
+        beep(660, 0.09, 'square', 0.05);
         smallFood = randomEmptyCell();
-        if (!bigFood && smallEaten % 6 === 0) {
+        if (!bigFood && smallEaten % 4 === 0) {
           bigFood = randomEmptyCell();
           bigFoodLife = 65;
         }
         updateHud();
-      } else {
-        snake.pop();
+      }
+
+      if (ateBig) {
+        bigFood = null;
+        bigFoodLife = 0;
+        beep(920, 0.14, 'triangle', 0.07);
+        openBigFoodQuiz();
       }
 
       if (bigFood) {
         bigFoodLife--;
-        if (bigFoodLife <= 0) { bigFood = null; }
+        if (bigFoodLife <= 0) bigFood = null;
       }
     }
 
-    function render(now) {
-      const r = swArea.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const W = Math.max(300, r.width), H = Math.max(240, r.height);
-      gCanvas.width = W * dpr; gCanvas.height = H * dpr;
+    function drawArena() {
+      const wrap = $('stageWrap');
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = Math.max(220, Math.floor(rect.height));
+
+      if (gCanvas.width !== w * dpr || gCanvas.height !== h * dpr) {
+        gCanvas.width = w * dpr;
+        gCanvas.height = h * dpr;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      ctx.fillStyle = profile.bg === 'nokia' ? '#1c2b12' : '#050a14';
-      ctx.fillRect(0, 0, W, H);
+      const cell = Math.min(w / COLS, h / ROWS);
+      const boardW = cell * COLS;
+      const boardH = cell * ROWS;
+      const ox = (w - boardW) / 2;
+      const oy = (h - boardH) / 2;
 
-      if (profile.bg !== 'nokia') {
-        stars.forEach(st => {
-          const sx = st.x % W, sy = st.y % H;
-          ctx.globalAlpha = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(now * 0.003 + st.tw));
-          ctx.fillStyle = '#e2e8f0';
-          ctx.beginPath(); ctx.arc(sx, sy, st.r, 0, Math.PI * 2); ctx.fill();
-        });
-        ctx.globalAlpha = 1;
+      if (profile.bg === 'nokia') {
+        ctx.fillStyle = '#8bac0f'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#9bbc0f'; ctx.fillRect(ox, oy, boardW, boardH);
+      } else if (profile.bg === 'cyber') {
+        ctx.fillStyle = '#050a14'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#071426'; ctx.fillRect(ox, oy, boardW, boardH);
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.12)'; ctx.lineWidth = 1;
+        for (let c = 0; c <= COLS; c++) { ctx.beginPath(); ctx.moveTo(ox + c * cell, oy); ctx.lineTo(ox + c * cell, oy + boardH); ctx.stroke(); }
+        for (let r = 0; r <= ROWS; r++) { ctx.beginPath(); ctx.moveTo(ox, oy + r * cell); ctx.lineTo(ox + boardW, oy + r * cell); ctx.stroke(); }
+      } else {
+        ctx.fillStyle = '#050a14'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#091528'; ctx.fillRect(ox, oy, boardW, boardH);
       }
 
-      const cell = Math.floor(Math.min((W - 24) / COLS, (H - 24) / ROWS));
-      const ox = Math.floor((W - cell * COLS) / 2);
-      const oy = Math.floor((H - cell * ROWS) / 2);
-
-      ctx.fillStyle = profile.bg === 'nokia' ? '#9bbc0f' : (profile.bg === 'cyber' ? 'rgba(9, 24, 42, 0.92)' : 'rgba(7, 15, 29, 0.86)');
-      ctx.fillRect(ox, oy, cell * COLS, cell * ROWS);
-
-      ctx.strokeStyle = profile.bg === 'nokia' ? '#0f380f' : 'rgba(74, 222, 128, 0.65)';
+      ctx.strokeStyle = profile.bg === 'nokia' ? '#0f380f' : 'rgba(74, 222, 128, 0.55)';
       ctx.lineWidth = 2.5;
-      ctx.strokeRect(ox, oy, cell * COLS, cell * ROWS);
-
-      ctx.strokeStyle = profile.bg === 'nokia' ? 'rgba(15, 56, 15, 0.14)' : 'rgba(255,255,255,0.05)';
-      ctx.lineWidth = 1;
-      for (let x = 1; x < COLS; x++) {
-        ctx.beginPath(); ctx.moveTo(ox + x * cell, oy); ctx.lineTo(ox + x * cell, oy + ROWS * cell); ctx.stroke();
-      }
-      for (let y = 1; y < ROWS; y++) {
-        ctx.beginPath(); ctx.moveTo(ox, oy + y * cell); ctx.lineTo(ox + COLS * cell, oy + y * cell); ctx.stroke();
-      }
+      ctx.strokeRect(ox, oy, boardW, boardH);
 
       if (smallFood) {
-        const fx = ox + smallFood.x * cell + cell / 2;
-        const fy = oy + smallFood.y * cell + cell / 2;
-        ctx.fillStyle = profile.bg === 'nokia' ? '#0f380f' : '#22c55e';
-        ctx.beginPath(); ctx.arc(fx, fy, cell * 0.28, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
-        ctx.stroke();
+        const fx = ox + (smallFood.x + 0.5) * cell;
+        const fy = oy + (smallFood.y + 0.5) * cell;
+        ctx.fillStyle = profile.bg === 'nokia' ? '#0f380f' : '#4ade80';
+        ctx.beginPath(); ctx.arc(fx, fy, cell * 0.32, 0, Math.PI * 2); ctx.fill();
       }
 
       if (bigFood) {
-        const bx = ox + bigFood.x * cell + cell / 2;
-        const by = oy + bigFood.y * cell + cell / 2;
-        const pulse = 1 + Math.sin(now * 0.008) * 0.14;
-        ctx.save();
-        ctx.translate(bx, by);
-        ctx.scale(pulse, pulse);
-        ctx.fillStyle = '#facc15';
-        ctx.strokeStyle = '#fef08a';
-        ctx.lineWidth = 2;
+        const bx = ox + (bigFood.x + 0.5) * cell;
+        const by = oy + (bigFood.y + 0.5) * cell;
+        const pulse = 1 + 0.12 * Math.sin(performance.now() * 0.01);
+        ctx.save(); ctx.translate(bx, by); ctx.scale(pulse, pulse);
+        ctx.fillStyle = profile.bg === 'nokia' ? '#306230' : '#facc15';
         ctx.beginPath();
         for (let i = 0; i < 10; i++) {
-          const rad = i % 2 === 0 ? cell * 0.46 : cell * 0.22;
+          const rad = i % 2 === 0 ? cell * 0.48 : cell * 0.22;
           const ang = (i * Math.PI) / 5 - Math.PI / 2;
           if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
           else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
         }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.restore();
+        ctx.closePath(); ctx.fill(); ctx.restore();
       }
 
-      const s = getSkin();
-      const flashing = now < reviveFlashUntil && Math.floor(now / 110) % 2 === 0;
-      snake.forEach((seg, i) => {
+      const skin = getSkin();
+      const flashing = performance.now() < reviveFlashUntil;
+      snake.forEach((seg, idx) => {
+        if (flashing && Math.floor(performance.now() / 120) % 2 === 0) return;
         const sx = ox + seg.x * cell + 1.5;
         const sy = oy + seg.y * cell + 1.5;
-        ctx.fillStyle = flashing ? '#ffffff' : (i === 0 ? s.head : s.body);
-        ctx.beginPath();
-        ctx.roundRect(sx, sy, cell - 3, cell - 3, i === 0 ? 6 : 4);
-        ctx.fill();
-        if (i === 0) {
-          ctx.fillStyle = s.eye;
-          ctx.fillRect(sx + cell * 0.52, sy + cell * 0.20, 4, 4);
-          ctx.fillRect(sx + cell * 0.52, sy + cell * 0.58, 4, 4);
+        const size = Math.max(4, cell - 3);
+        ctx.fillStyle = idx === 0 ? skin.head : skin.body;
+        ctx.beginPath(); ctx.roundRect(sx, sy, size, size, Math.max(3, cell * 0.22)); ctx.fill();
+
+        if (idx === 0) {
+          ctx.fillStyle = skin.eye;
+          const ex1 = ox + (seg.x + 0.5 + currentDir.x * 0.22 - currentDir.y * 0.18) * cell;
+          const ey1 = oy + (seg.y + 0.5 + currentDir.y * 0.22 - currentDir.x * 0.18) * cell;
+          const ex2 = ox + (seg.x + 0.5 + currentDir.x * 0.22 + currentDir.y * 0.18) * cell;
+          const ey2 = oy + (seg.y + 0.5 + currentDir.y * 0.22 + currentDir.x * 0.18) * cell;
+          ctx.beginPath();
+          ctx.arc(ex1, ey1, Math.max(1.8, cell * 0.09), 0, Math.PI * 2);
+          ctx.arc(ex2, ey2, Math.max(1.8, cell * 0.09), 0, Math.PI * 2);
+          ctx.fill();
         }
       });
     }
 
-    function loop(now) {
-      const speedMs = getSpeedMs();
-      if (running && !paused && now - lastStep >= speedMs) {
-        lastStep = now;
-        step();
+    // === CONSOLE / GAMEPAD POLLING ===
+    const prevPadButtons = [];
+    function pollGamepad() {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      const pad = pads && pads[0];
+      const statusEl = $('padStatus');
+
+      if (!pad) {
+        statusEl.textContent = 'Console: Tiada sambungan';
+        statusEl.classList.remove('connected');
+        return;
       }
-      render(now);
+      statusEl.textContent = 'Console: Disambung';
+      statusEl.classList.add('connected');
+
+      const isPressed = (idx) => Boolean(pad.buttons[idx] && pad.buttons[idx].pressed);
+      const justPressed = (idx) => {
+        const now = isPressed(idx);
+        const was = Boolean(prevPadButtons[idx]);
+        prevPadButtons[idx] = now;
+        return now && !was;
+      };
+
+      // Standard layout: 0=A, 1=B, 2=X, 3=Y, 12=Up, 13=Down, 14=Left, 15=Right
+      const aPress = justPressed(0);
+      const bPress = justPressed(1);
+      const xPress = justPressed(2);
+      const yPress = justPressed(3);
+
+      const dUp = justPressed(12);
+      const dDown = justPressed(13);
+      const dLeft = justPressed(14);
+      const dRight = justPressed(15);
+
+      if (overlay.classList.contains('show')) {
+        if (aPress) startGame();
+        return;
+      }
+
+      if (qModal.classList.contains('show')) {
+        // Kuiz: A->A(0), B->B(1), X->C(2), Y->D(3)
+        if (aPress) answerQuiz(0, QUESTION_BANK[0]);
+        if (bPress) answerQuiz(1, QUESTION_BANK[0]);
+        if (xPress) answerQuiz(2, QUESTION_BANK[0]);
+        if (yPress) answerQuiz(3, QUESTION_BANK[0]);
+        return;
+      }
+
+      if (!running && menuScreen.style.display !== 'none') {
+        if (aPress) startGame();
+        return;
+      }
+
+      // Gerak ular: Y=Atas, B=Kanan, A=Bawah, X=Kiri
+      if (yPress || dUp) queueDirection('up');
+      else if (bPress || dRight) queueDirection('right');
+      else if (aPress || dDown) queueDirection('down');
+      else if (xPress || dLeft) queueDirection('left');
+
+      // Analog stick (jika digerakkan)
+      const ax = pad.axes[0] || 0;
+      const ay = pad.axes[1] || 0;
+      if (Math.abs(ax) > 0.65 || Math.abs(ay) > 0.65) {
+        if (Math.abs(ax) > Math.abs(ay)) queueDirection(ax > 0 ? 'right' : 'left');
+        else queueDirection(ay > 0 ? 'down' : 'up');
+      }
+    }
+
+    // Simpan rujukan item kuiz aktif supaya jawapan console sentiasa guna item sebenar
+    const _origOpenQuiz = openBigFoodQuiz;
+    let activeQuizItem = null;
+    openBigFoodQuiz = function() {
+      paused = true;
+      quizLocked = false;
+      activeQuizItem = nextQuestion();
+      $('qTag').textContent = `BINTANG BESAR · KUIZ #${qDone + 1}`;
+      $('qText').textContent = activeQuizItem.q;
+      const box = $('qOpts'); box.innerHTML = '';
+      const fb = $('qFeedback'); fb.classList.remove('show'); fb.textContent = '';
+      currentQuizButtons = [];
+
+      const faceLabels = ['A', 'B', 'X', 'Y'];
+      activeQuizItem.opts.forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'q-btn';
+        b.textContent = `${optText}  [Console: ${faceLabels[i]}]`;
+        b.onclick = () => answerQuiz(i, activeQuizItem);
+        box.appendChild(b);
+        currentQuizButtons.push(b);
+      });
+      qModal.classList.add('show');
+    };
+
+    const _origAnswerQuiz = answerQuiz;
+    answerQuiz = function(choiceIndex, item) {
+      _origAnswerQuiz(choiceIndex, item || activeQuizItem);
+    };
+
+    function loop(now) {
+      pollGamepad();
+      if (running) {
+        if (!paused && now - lastStep >= getSpeedMs()) {
+          lastStep = now;
+          stepGame();
+        }
+        drawArena();
+      }
       raf = requestAnimationFrame(loop);
     }
 
+    window.addEventListener('gamepadconnected', () => {
+      $('padStatus').textContent = 'Console: Disambung';
+      $('padStatus').classList.add('connected');
+    });
+    window.addEventListener('gamepaddisconnected', () => {
+      $('padStatus').textContent = 'Console: Tiada sambungan';
+      $('padStatus').classList.remove('connected');
+    });
+
+    // Keyboard
+    window.addEventListener('keydown', e => {
+      if (qModal.classList.contains('show')) {
+        const k = e.key.toLowerCase();
+        if (k === 'a' || k === '1') answerQuiz(0, activeQuizItem);
+        else if (k === 'b' || k === '2') answerQuiz(1, activeQuizItem);
+        else if (k === 'x' || k === '3') answerQuiz(2, activeQuizItem);
+        else if (k === 'y' || k === '4') answerQuiz(3, activeQuizItem);
+        return;
+      }
+      if (!running || paused) return;
+      const k = e.key.toLowerCase();
+      if (k === 'arrowup' || k === 'w') { e.preventDefault(); queueDirection('up'); }
+      else if (k === 'arrowdown' || k === 's') { e.preventDefault(); queueDirection('down'); }
+      else if (k === 'arrowleft' || k === 'a') { e.preventDefault(); queueDirection('left'); }
+      else if (k === 'arrowright' || k === 'd') { e.preventDefault(); queueDirection('right'); }
+    }, { passive: false });
+
+    // D-Pad Sentuh
+    document.querySelectorAll('.tbtn[data-dir]').forEach(btn => {
+      btn.addEventListener('pointerdown', e => { e.preventDefault(); queueDirection(btn.dataset.dir); });
+    });
+
+    // Swipe
+    let touchStartX = 0, touchStartY = 0;
+    const stageWrap = $('stageWrap');
+    stageWrap.addEventListener('touchstart', e => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    stageWrap.addEventListener('touchend', e => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+      if (Math.abs(dx) > Math.abs(dy)) queueDirection(dx > 0 ? 'right' : 'left');
+      else queueDirection(dy > 0 ? 'down' : 'up');
+    }, { passive: true });
+
     $('startBtn').onclick = startGame;
     $('retryBtn').onclick = startGame;
-    $('ovMenuBtn').onclick = backToMenu;
     $('backTopBtn').onclick = backToMenu;
+    $('ovMenuBtn').onclick = backToMenu;
   </script>
 </body>
 </html>
