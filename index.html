@@ -432,7 +432,7 @@
       <div class="menu-left">
         <div class="menu-kicker">Nokia Retro · Integriti Tanpa Had</div>
         <h1>Gempur <span>Snake</span></h1>
-        <p>Main <strong>sampai mati</strong> (langgar dinding atau badan sendiri). Makan <strong>orb kecil</strong> untuk membesar, dan tangkap <strong>Bintang Besar (★)</strong> sekali-sekala untuk kuiz integriti tanpa ulang cepat.</p>
+        <p>Main <strong>sampai mati</strong> (langgar dinding atau badan sendiri). Mula perlahan seperti Nokia lama, kemudian <strong>semakin laju ikut level</strong>. Tangkap <strong>Bintang Besar (★)</strong> untuk kuiz integriti tanpa ulang cepat.</p>
 
         <div class="stats-strip">
           <div class="stat-box"><span>Rekod Terbaik</span><strong id="bestScoreTxt">0</strong></div>
@@ -469,7 +469,7 @@
         <button class="play-btn" id="startBtn" type="button">Mula Permainan (3 ♥)</button>
         <div class="hint">
           Laptop: <strong>WASD / Arrow Keys</strong> · Phone/iPad/Tablet: <strong>Swipe</strong> atau D-pad bawah<br>
-          Orb kecil: <strong>+10</strong> · Bintang Besar (★): <strong>Kuiz (+60)</strong> · Muncul setiap 6 orb kecil
+          Orb kecil: <strong>+10</strong> (Naik Level setiap 6 orb) · Bintang Besar (★): <strong>Kuiz (+60)</strong>
         </div>
       </div>
     </section>
@@ -478,7 +478,7 @@
     <section class="game-screen" id="gameScreen">
       <div class="hud">
         <div class="hearts" id="heartsTxt">♥♥♥</div>
-        <div class="mid-hud" id="quizHud">Kuiz Dijawab: 0</div>
+        <div class="mid-hud" id="quizHud">Level 1 · Kuiz: 0</div>
         <div class="right-hud" id="scoreHud">Skor: 0</div>
       </div>
 
@@ -601,7 +601,7 @@
       }
     ];
 
-    const STORE_KEY = 'gempur_snake_v3';
+    const STORE_KEY = 'gempur_snake_v4';
     const profile = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
       name: 'Pemain', skin: 'cyber', bg: 'stars', best: 0
     };
@@ -728,6 +728,16 @@
     let lives = 3, score = 0, qDone = 0, qDeck = [];
     let running = false, paused = false, lastStep = 0, raf = null;
 
+    function getLevel() {
+      return Math.floor(smallEaten / 6) + 1;
+    }
+
+    // Gaya Nokia: mula perlahan (215ms), semakin laju mengikut level
+    function getSpeedMs() {
+      const level = getLevel();
+      return Math.max(82, 215 - (level - 1) * 14);
+    }
+
     function shuffleQuestions() {
       qDeck = QUESTION_BANK.map((_, i) => i);
       for (let i = qDeck.length - 1; i > 0; i--) {
@@ -765,7 +775,7 @@
 
     function updateHud() {
       $('heartsTxt').textContent = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
-      $('quizHud').textContent = `Kuiz Dijawab: ${qDone}`;
+      $('quizHud').textContent = `Level ${getLevel()} · Kuiz: ${qDone}`;
       $('scoreHud').textContent = `Skor: ${score}`;
     }
 
@@ -807,7 +817,7 @@
       saveProfile();
       const playerLabel = profile.name.trim() || 'Pemain';
       $('ovTitle').textContent = 'GAME OVER';
-      $('ovSub').textContent = `${reason} Skor akhir ${playerLabel}: ${score} · Kuiz dijawab: ${qDone} · Rekod: ${profile.best}.`;
+      $('ovSub').textContent = `${reason} Skor akhir ${playerLabel}: ${score} · Level ${getLevel()} · Kuiz: ${qDone} · Rekod: ${profile.best}.`;
       overlay.classList.add('show');
     }
 
@@ -937,9 +947,16 @@
       }
 
       if (willEatSmall) {
+        const prevLevel = getLevel();
         score += 10; smallEaten++;
+        const nextLevel = getLevel();
         if (score > (profile.best || 0)) profile.best = score;
-        beep(640, 0.07, 'square', 0.05);
+        if (nextLevel > prevLevel) {
+          beep(720, 0.09, 'triangle', 0.06);
+          setTimeout(() => beep(960, 0.11, 'triangle', 0.06), 85);
+        } else {
+          beep(640, 0.07, 'square', 0.05);
+        }
         smallFood = randomEmptyCell();
         if (!bigFood && smallEaten % 6 === 0) {
           bigFood = randomEmptyCell();
@@ -1043,7 +1060,7 @@
     }
 
     function loop(now) {
-      const speedMs = Math.max(95, 165 - Math.floor(score / 120) * 8);
+      const speedMs = getSpeedMs();
       if (running && !paused && now - lastStep >= speedMs) {
         lastStep = now;
         step();
