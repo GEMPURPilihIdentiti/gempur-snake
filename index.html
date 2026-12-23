@@ -432,7 +432,7 @@
       <div class="menu-left">
         <div class="menu-kicker">Nokia Retro · Integriti Tanpa Had</div>
         <h1>Gempur <span>Snake</span></h1>
-        <p>Main <strong>sampai mati</strong> (langgar dinding atau badan sendiri). Mula perlahan seperti Nokia lama, kemudian <strong>semakin laju ikut level</strong>. Tangkap <strong>Bintang Besar (★)</strong> untuk kuiz integriti tanpa ulang cepat.</p>
+        <p>Main <strong>sampai mati</strong> (langgar dinding atau badan sendiri). Mula jauh lebih perlahan di Level 1, kemudian <strong>semakin laju ikut level</strong>. Hilang 1 nyawa tetap kekalkan panjang ular.</p>
 
         <div class="stats-strip">
           <div class="stat-box"><span>Rekod Terbaik</span><strong id="bestScoreTxt">0</strong></div>
@@ -601,7 +601,7 @@
       }
     ];
 
-    const STORE_KEY = 'gempur_snake_v4';
+    const STORE_KEY = 'gempur_snake_v5';
     const profile = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
       name: 'Pemain', skin: 'cyber', bg: 'stars', best: 0
     };
@@ -727,15 +727,16 @@
     let smallFood = null, bigFood = null, bigFoodLife = 0, smallEaten = 0;
     let lives = 3, score = 0, qDone = 0, qDeck = [];
     let running = false, paused = false, lastStep = 0, raf = null;
+    let reviveFlashUntil = 0;
 
     function getLevel() {
       return Math.floor(smallEaten / 6) + 1;
     }
 
-    // Gaya Nokia: mula perlahan (215ms), semakin laju mengikut level
+    // Mula sangat perlahan (275ms) untuk first starter, kemudian semakin laju ikut level
     function getSpeedMs() {
       const level = getLevel();
-      return Math.max(82, 215 - (level - 1) * 14);
+      return Math.max(95, 275 - (level - 1) * 18);
     }
 
     function shuffleQuestions() {
@@ -766,11 +767,32 @@
       return c;
     }
 
-    function resetSnake() {
+    function resetSnakeFresh() {
       const midY = Math.floor(ROWS / 2);
       snake = [{ x: 6, y: midY }, { x: 5, y: midY }, { x: 4, y: midY }];
       currentDir = { x: 1, y: 0 };
       dirQueue = [];
+    }
+
+    // Kekalkan kepanjangan ular semasa hilang 1 nyawa, susun dalam laluan selamat
+    function respawnKeepLength() {
+      const keepLen = Math.max(3, snake.length);
+      const midY = Math.floor(ROWS / 2);
+      const headX = Math.min(COLS - 2, Math.max(keepLen, Math.floor(COLS / 2)));
+      const nextSnake = [];
+      for (let i = 0; i < keepLen; i++) {
+        const x = headX - i;
+        if (x >= 0) {
+          nextSnake.push({ x, y: midY });
+        } else {
+          const wrapY = (midY + 1) % ROWS;
+          nextSnake.push({ x: Math.abs(x) - 1, y: wrapY });
+        }
+      }
+      snake = nextSnake;
+      currentDir = { x: 1, y: 0 };
+      dirQueue = [];
+      reviveFlashUntil = performance.now() + 1200;
     }
 
     function updateHud() {
@@ -790,8 +812,8 @@
       overlay.classList.remove('show');
       qModal.classList.remove('show');
 
-      lives = 3; score = 0; qDone = 0; smallEaten = 0;
-      resetSnake();
+      lives = 3; score = 0; qDone = 0; smallEaten = 0; reviveFlashUntil = 0;
+      resetSnakeFresh();
       smallFood = randomEmptyCell();
       bigFood = null; bigFoodLife = 0;
       updateHud();
@@ -915,7 +937,7 @@
       if (lives <= 0) {
         endGame(reason);
       } else {
-        resetSnake();
+        respawnKeepLength();
       }
     }
 
@@ -1044,10 +1066,11 @@
       }
 
       const s = getSkin();
+      const flashing = now < reviveFlashUntil && Math.floor(now / 110) % 2 === 0;
       snake.forEach((seg, i) => {
         const sx = ox + seg.x * cell + 1.5;
         const sy = oy + seg.y * cell + 1.5;
-        ctx.fillStyle = i === 0 ? s.head : s.body;
+        ctx.fillStyle = flashing ? '#ffffff' : (i === 0 ? s.head : s.body);
         ctx.beginPath();
         ctx.roundRect(sx, sy, cell - 3, cell - 3, i === 0 ? 6 : 4);
         ctx.fill();
